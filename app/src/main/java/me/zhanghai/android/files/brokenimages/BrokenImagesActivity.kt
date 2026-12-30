@@ -27,6 +27,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import me.zhanghai.android.files.ui.CheckableItemBackground
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.app.AppActivity
 import me.zhanghai.android.files.theme.background.BackgroundImageHelper
@@ -382,7 +383,7 @@ class BrokenImagesActivity : AppActivity(), BackgroundImageScreen {
             binding.checkBox.isVisible = true
             binding.checkBox.isChecked = isPicked
             if (isPicked) {
-                binding.root.setBackgroundColor(0xFFE8DCB8.toInt())
+                binding.root.setBackgroundColor(CheckableItemBackground.checkedColor(binding.root.context))
             } else {
                 val value = TypedValue()
                 theme.resolveAttribute(android.R.attr.selectableItemBackground, value, true)

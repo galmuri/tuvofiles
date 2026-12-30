@@ -6,6 +6,6 @@ Only the latest version of this app is currently being supported with security u
 
 ## Reporting a Vulnerability
 
-º¸¾È ¹®Á¦´Â [ÀÌ ÀúÀå¼ÒÀÇ Issues](https://github.com/galmuri/tuvofiles/issues)·Î ¾Ë·Á ÁÖ¼¼¿ä. Issues´Â ´©±¸³ª º¼ ¼ö ÀÖÀ¸¹Ç·Î ºñ¹Ğ¹øÈ£³ª ¼­¹ö ÁÖ¼Ò °°Àº Á¤º¸´Â ÀûÁö ¸¶¼¼¿ä.
+ë³´ì•ˆ ë¬¸ì œëŠ” [ì´ ì €ì¥ì†Œì˜ Issues](https://github.com/galmuri/tuvofiles/issues)ë¡œ ì•Œë ¤ ì£¼ì„¸ìš”. IssuesëŠ” ëˆ„êµ¬ë‚˜ ë³¼ ìˆ˜ ìˆìœ¼ë¯€ë¡œ ë¹„ë°€ë²ˆí˜¸ë‚˜ ì„œë²„ ì£¼ì†Œ ê°™ì€ ì •ë³´ëŠ” ì ì§€ ë§ˆì„¸ìš”.
 
 Please report vulnerabilities in [Issues](https://github.com/galmuri/tuvofiles/issues). Issues are public, so do not include passwords, server addresses or other private data.

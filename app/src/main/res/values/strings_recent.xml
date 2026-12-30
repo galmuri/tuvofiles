@@ -34,4 +34,6 @@
     <string name="recent_delete_forever">Delete for good</string>
     <string name="recent_forever_message_format">Delete %1$d file(s) for good? This can\'t be undone.</string>
     <string name="recent_deleted_format">Deleted %1$d file(s)</string>
+    <string name="recent_copied_format">%1$d item(s) copied. Open a folder and paste.</string>
+    <string name="recent_cut_format">%1$d item(s) cut. Open a folder and paste.</string>
 </resources>

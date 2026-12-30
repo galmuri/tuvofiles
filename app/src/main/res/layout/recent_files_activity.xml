@@ -67,6 +67,7 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"
+                android:clipToPadding="false"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
 
@@ -82,4 +83,17 @@
                 android:visibility="gone" />
         </FrameLayout>
     </me.zhanghai.android.files.ui.CoordinatorScrollingFrameLayout>
+
+    <!-- Labeled actions for the picked files. -->
+    <LinearLayout
+        android:id="@+id/selectionBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="?colorSurface"
+        android:baselineAligned="false"
+        android:elevation="@dimen/design_appbar_elevation"
+        android:orientation="horizontal"
+        android:theme="?actionBarTheme"
+        android:visibility="gone" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

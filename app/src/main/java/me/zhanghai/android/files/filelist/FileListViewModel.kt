@@ -202,17 +202,7 @@ class FileListViewModel : ViewModel() {
         get() = _pasteStateLiveData.valueCompat
 
     fun addToPasteState(copy: Boolean, files: FileItemSet) {
-        val pasteState = _pasteStateLiveData.valueCompat
-        var changed = false
-        if (pasteState.copy != copy) {
-            changed = pasteState.files.isNotEmpty()
-            pasteState.files.clear()
-            pasteState.copy = copy
-        }
-        changed = changed or pasteState.files.addAll(files)
-        if (changed) {
-            _pasteStateLiveData.value = pasteState
-        }
+        addFilesToPaste(copy, files)
     }
 
     fun clearPasteState() {
@@ -244,6 +234,20 @@ class FileListViewModel : ViewModel() {
 
     companion object {
         private val _pasteStateLiveData = MutableLiveData(PasteState())
+
+        fun addFilesToPaste(copy: Boolean, files: FileItemSet) {
+            val pasteState = _pasteStateLiveData.valueCompat
+            var changed = false
+            if (pasteState.copy != copy) {
+                changed = pasteState.files.isNotEmpty()
+                pasteState.files.clear()
+                pasteState.copy = copy
+            }
+            changed = changed or pasteState.files.addAll(files)
+            if (changed) {
+                _pasteStateLiveData.value = pasteState
+            }
+        }
     }
 
     private class FileListSwitchMapLiveData(

@@ -11,13 +11,17 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.widget.PopupMenu
+import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.File
+import java.io.IOException
 import java8.nio.file.Path
 import java8.nio.file.Paths
 import kotlinx.coroutines.CancellationException
@@ -35,9 +39,14 @@ import me.zhanghai.android.files.databinding.RecentFilesActivityBinding
 import me.zhanghai.android.files.file.MimeType
 import me.zhanghai.android.files.file.fileProviderUri
 import me.zhanghai.android.files.file.guessFromPath
+import me.zhanghai.android.files.file.loadFileItem
 import me.zhanghai.android.files.filelist.FileListActivity
+import me.zhanghai.android.files.filelist.FileListViewModel
+import me.zhanghai.android.files.filelist.SelectionActionBar
+import me.zhanghai.android.files.filelist.fileItemSetOf
 import me.zhanghai.android.files.provider.linux.media.MediaScanner
 import me.zhanghai.android.files.trash.Trash
+import me.zhanghai.android.files.ui.CheckableItemBackground
 import me.zhanghai.android.files.util.createSendStreamIntent
 import me.zhanghai.android.files.util.showToast
 import me.zhanghai.android.files.util.startActivitySafe
@@ -61,11 +70,11 @@ class RecentFilesActivity : AppActivity(), BackgroundImageScreen {
 
     private val adapter = Adapter()
 
-    /** The paths of the files picked to be deleted. While there are any, a tap picks a file. */
+    /** The paths of the picked files. While there are any, a tap picks a file. */
     private val selected = linkedSetOf<String>()
 
-    /** The file whose actions are shown now; it stays marked while the dialog is open. */
-    private var actionPath: String? = null
+    /** The buttons below the list while files are picked, the same as in the list of files. */
+    private lateinit var selectionMenu: Menu
 
     private val selectionBackCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
@@ -93,6 +102,7 @@ class RecentFilesActivity : AppActivity(), BackgroundImageScreen {
         onBackPressedDispatcher.addCallback(this, selectionBackCallback)
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.adapter = adapter
+        setUpSelectionMenu()
         setUpCategories()
         search()
     }
@@ -127,6 +137,18 @@ class RecentFilesActivity : AppActivity(), BackgroundImageScreen {
         }
     }
 
+    private fun setUpSelectionMenu() {
+        selectionMenu = PopupMenu(this, binding.selectionBar).menu
+        menuInflater.inflate(R.menu.file_list_select, selectionMenu)
+        val shownIds = setOf(
+            R.id.action_cut, R.id.action_copy, R.id.action_share, R.id.action_delete
+        )
+        for (index in 0 until selectionMenu.size()) {
+            val item = selectionMenu.getItem(index)
+            item.isVisible = item.itemId in shownIds
+        }
+    }
+
     // Menu.
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -138,7 +160,7 @@ class RecentFilesActivity : AppActivity(), BackgroundImageScreen {
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         val isSelecting = selected.isNotEmpty()
-        menu.findItem(R.id.action_delete).isVisible = isSelecting
+        menu.findItem(R.id.action_show_folder).isVisible = selected.size == 1
         menu.findItem(R.id.action_select_all).isVisible = isSelecting
         menu.findItem(R.id.action_period).isVisible = !isSelecting
         menu.findItem(R.id.action_refresh).isVisible = !isSelecting
@@ -147,8 +169,11 @@ class RecentFilesActivity : AppActivity(), BackgroundImageScreen {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean =
         when (item.itemId) {
-            R.id.action_delete -> {
-                confirmDelete()
+            R.id.action_show_folder -> {
+                selectedItems().singleOrNull()?.let {
+                    clearSelection()
+                    showInFolder(it)
+                }
                 true
             }
             R.id.action_select_all -> {
@@ -245,8 +270,8 @@ class RecentFilesActivity : AppActivity(), BackgroundImageScreen {
             it.modified >= since && (category == RecentCategory.ALL || it.category == category)
         }
         selected.retainAll(shown.map { it.file.path }.toSet())
-        selectionBackCallback.isEnabled = selected.isNotEmpty()
-        adapter.notifyDataSetChanged()
+        // The title and the buttons follow the files that are still shown.
+        onSelectionChanged()
         binding.recyclerView.scrollToPosition(0)
         binding.emptyText.setText(R.string.recent_empty)
         binding.emptyText.isVisible = shown.isEmpty()
@@ -257,7 +282,7 @@ class RecentFilesActivity : AppActivity(), BackgroundImageScreen {
         }
     }
 
-    // Deleting.
+    // Picking.
 
     private fun onSelectionChanged() {
         selectionBackCallback.isEnabled = selected.isNotEmpty()
@@ -266,8 +291,65 @@ class RecentFilesActivity : AppActivity(), BackgroundImageScreen {
         } else {
             getString(R.string.recent_selected_format, selected.size)
         }
+        supportActionBar!!.setHomeActionContentDescription(
+            if (selected.isEmpty()) 0 else android.R.string.cancel
+        )
         invalidateOptionsMenu()
+        updateSelectionBar()
         adapter.notifyDataSetChanged()
+    }
+
+    private fun updateSelectionBar() {
+        val isSelecting = selected.isNotEmpty()
+        binding.selectionBar.isVisible = isSelecting
+        if (!isSelecting) {
+            binding.recyclerView.updatePadding(bottom = 0)
+            return
+        }
+        SelectionActionBar.bind(binding.selectionBar, selectionMenu) {
+            when (it.itemId) {
+                R.id.action_cut -> addToPaste(false)
+                R.id.action_copy -> addToPaste(true)
+                R.id.action_share -> share(selectedItems())
+                R.id.action_delete -> confirmDelete()
+            }
+        }
+        // The last file can be scrolled to above the buttons.
+        binding.selectionBar.doOnLayout {
+            binding.recyclerView.updatePadding(bottom = if (selected.isEmpty()) 0 else it.height)
+        }
+    }
+
+    private fun selectedItems(): List<RecentFile> = shown.filter { it.file.path in selected }
+
+    /** Cuts or copies the picked files, to be pasted in a folder. */
+    private fun addToPaste(isCopy: Boolean) {
+        val files = selectedItems().map { it.file }
+        lifecycleScope.launch {
+            val items = withContext(Dispatchers.IO) {
+                files.mapNotNull {
+                    try {
+                        pathOf(it).loadFileItem()
+                    } catch (e: IOException) {
+                        e.printStackTrace()
+                        null
+                    }
+                }
+            }
+            if (items.isEmpty()) {
+                showToast(getString(R.string.recent_gone))
+                return@launch
+            }
+            FileListViewModel.addFilesToPaste(isCopy, fileItemSetOf(*items.toTypedArray()))
+            showToast(
+                getString(
+                    if (isCopy) R.string.recent_copied_format else R.string.recent_cut_format,
+                    items.size
+                )
+            )
+            // The folder to paste into is chosen next.
+            finish()
+        }
     }
 
     private fun clearSelection() {
@@ -282,9 +364,9 @@ class RecentFilesActivity : AppActivity(), BackgroundImageScreen {
         onSelectionChanged()
     }
 
-    private fun confirmDelete(
-        files: List<File> = shown.filter { it.file.path in selected }.map { it.file }
-    ) {
+    // Deleting.
+
+    private fun confirmDelete(files: List<File> = selectedItems().map { it.file }) {
         if (files.isEmpty()) {
             return
         }
@@ -361,34 +443,13 @@ class RecentFilesActivity : AppActivity(), BackgroundImageScreen {
         FileListActivity.showFolder(this, pathOf(parent))
     }
 
-    private fun share(item: RecentFile) {
-        val path = pathOf(item.file)
+    private fun share(items: List<RecentFile>) {
+        val paths = items.map { pathOf(it.file) }
         startActivitySafe(
-            path.fileProviderUri.createSendStreamIntent(MimeType.guessFromPath(item.file.path))
+            paths.map { it.fileProviderUri }
+                .createSendStreamIntent(items.map { MimeType.guessFromPath(it.file.path) })
                 .withChooser()
         )
-    }
-
-    private fun showActions(item: RecentFile) {
-        val actions = listOf(
-            R.string.recent_open to { open(item) },
-            R.string.recent_show_folder to { showInFolder(item) },
-            R.string.recent_share to { share(item) },
-            R.string.recent_delete to { confirmDelete(listOf(item.file)) },
-            R.string.recent_select to { toggle(item) }
-        )
-        actionPath = item.file.path
-        adapter.notifyDataSetChanged()
-        MaterialAlertDialogBuilder(this)
-            .setTitle(item.file.name)
-            .setItems(actions.map { getString(it.first) }.toTypedArray()) { _, index ->
-                actions[index].second()
-            }
-            .setOnDismissListener {
-                actionPath = null
-                adapter.notifyDataSetChanged()
-            }
-            .show()
     }
 
     // The list.
@@ -413,8 +474,10 @@ class RecentFilesActivity : AppActivity(), BackgroundImageScreen {
             val isPicked = item.file.path in selected
             binding.checkBox.isVisible = selected.isNotEmpty()
             binding.checkBox.isChecked = isPicked
-            if (isPicked || item.file.path == actionPath) {
-                binding.root.setBackgroundColor(0xFFE8DCB8.toInt())
+            if (isPicked) {
+                binding.root.setBackgroundColor(
+                    CheckableItemBackground.checkedColor(this@RecentFilesActivity)
+                )
             } else {
                 val value = TypedValue()
                 theme.resolveAttribute(android.R.attr.selectableItemBackground, value, true)
@@ -428,11 +491,8 @@ class RecentFilesActivity : AppActivity(), BackgroundImageScreen {
                 }
             }
             binding.root.setOnLongClickListener {
-                if (selected.isNotEmpty()) {
-                    toggle(item)
-                } else {
-                    showActions(item)
-                }
+                // A long press picks the file, as in the list of files.
+                toggle(item)
                 true
             }
         }
