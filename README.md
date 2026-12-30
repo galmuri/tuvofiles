@@ -29,4 +29,6 @@ An Android file manager with a built-in document reader.
 
 이 앱은 Hai Zhang의 [Material Files](https://github.com/zhanghai/MaterialFiles)를 2026년에 수정한 버전이며, [GPL-3.0](LICENSE)으로 배포합니다. 원작자가 만들거나 지원하는 앱이 아닙니다.
 
+글꼴: [리디바탕](https://ridicorp.com/ridibatang/) © 2019 RIDI & Sandoll, [SIL Open Font License 1.1](app/src/main/assets/RIDIBatang-OFL.txt)
+
 [개인정보 처리방침](PRIVACY.md)
