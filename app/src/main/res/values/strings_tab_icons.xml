@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tabs_pinned_toast">Pinned the tab</string>
+    <string name="tabs_unpinned_toast">Unpinned the tab</string>
+</resources>

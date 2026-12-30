@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="resume_continuing_format">이어받기: %1$s (%2$s 이미 있음)</string>
+    <string name="resume_incomplete_format">전송이 중간에 끊겼습니다 (%1$d / %2$d 바이트). 다시 복사하면 이어서 전송합니다.</string>
+    <string name="upload_size_differs_format">올린 파일의 크기가 다릅니다 (서버 %1$d / 원본 %2$d바이트). 기존 파일은 그대로입니다</string>
+    <string name="upload_hash_differs_format">올린 파일의 내용이 다릅니다 (%1$s 서버 %2$s / 원본 %3$s). 기존 파일은 그대로입니다</string>
+    <string name="upload_verified_hash_format">서버 파일 확인: 크기·%1$s 일치</string>
+    <string name="upload_verified_size">서버 파일 확인: 크기 일치 (내용 검사는 서버 미지원)</string>
+    <string name="ftp_upload_check_title">FTP 올린 뒤 파일 확인</string>
+    <string name="ftp_upload_check_summary">임시 이름으로 올린 뒤 크기·내용을 확인하고 원래 이름으로 바꿉니다. 끄면 다른 FTP 앱처럼 원래 이름으로 바로 올립니다.</string>
+</resources>

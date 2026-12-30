@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="remote_bar_locked">#4A3828</color>
+    <color name="remote_bar_unlocked">#7C3B2C</color>
+    <color name="remote_bar_text">#F8ECD0</color>
+    <color name="remote_delete_warning">#C62828</color>
+</resources>

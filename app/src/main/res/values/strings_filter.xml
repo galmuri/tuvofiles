@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_filter_all">All</string>
+    <string name="file_filter_document">Documents</string>
+    <string name="file_filter_development">Development</string>
+    <string name="file_filter_photo">Photos</string>
+    <string name="file_filter_media">Video/Audio</string>
+    <string name="file_filter_archive">Archives/APK</string>
+    <string name="settings_file_list_filter_bar_title">Show filter chips</string>
+    <string name="settings_file_list_filter_bar_summary">Above the list: kinds of files and common extensions in the folder, with counts</string>
+    <string name="file_list_action_filter_bar">Filter chips</string>
+    <string name="settings_file_list_quick_bar_title">Filters at the bottom</string>
+    <string name="settings_file_list_quick_bar_summary">Move the filter chips to the bottom of the screen; search, view and sort stay on top</string>
+    <string name="file_list_quick_search">Search</string>
+    <string name="file_list_quick_view">View</string>
+    <string name="file_list_quick_sort">Sort</string>
+</resources>

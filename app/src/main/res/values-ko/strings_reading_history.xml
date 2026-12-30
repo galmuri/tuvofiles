@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reading_history_title">최근에 읽은 문서</string>
+    <string name="reading_history_empty">아직 읽은 문서가 없습니다.\nPDF, EPUB, txt, HWP 문서를 열어 읽으면 여기에 쌓입니다.</string>
+    <string name="reading_history_clear">기록 모두 지우기</string>
+    <string name="reading_history_clear_message">읽은 문서 기록을 모두 지울까요? 파일과 읽던 위치는 그대로 남습니다.</string>
+    <string name="reading_history_remove">목록에서 지우기 (파일은 그대로)</string>
+    <string name="reading_history_removed">목록에서 지웠습니다.</string>
+    <string name="reading_history_locked_format">잠긴 원격 문서 %d개는 숨겼습니다. 열람 인증 후 보입니다.</string>
+    <string name="reading_history_percent_format">%d%%</string>
+    <string name="reading_history_remote">원격 문서도 기록</string>
+    <string name="reading_history_remote_off_message">원격 문서(FTP, 클라우드)는 기록과 읽던 위치를 남기지 않습니다. 이미 남은 원격 기록과 읽던 위치도 지워집니다. 계속할까요? (북마크는 유지됩니다)</string>
+    <string name="reading_history_servers">서버별 기록 설정</string>
+    <string name="reading_history_servers_title">기록할 서버 (체크 해제하면 그 서버의 기록이 지워짐)</string>
+    <string name="reading_history_no_servers">등록된 원격 서버가 없습니다.</string>
+    <string name="reading_history_filter_all">전체</string>
+    <string name="reading_history_filter_reading">읽는 중</string>
+    <string name="reading_history_filter_done">완독</string>
+    <string name="reading_history_mark_done">완독으로 표시</string>
+    <string name="reading_history_mark_reading">읽는 중으로 표시</string>
+    <string name="reading_history_done_tag">완독</string>
+    <string name="reading_continue_subtitle">이어 읽기 · %s</string>
+    <string name="reading_history_expire">기록 자동 삭제</string>
+    <string name="reading_history_expire_30">30일 지나면 삭제 (기본)</string>
+    <string name="reading_history_expire_90">90일 지나면 삭제</string>
+    <string name="reading_history_expire_never">삭제 안 함</string>
+    <string name="reading_history_home">홈 화면에 이어 읽기 표시</string>
+    <string name="reading_history_swiped">이어 읽기에서 지웠습니다.</string>
+    <string name="reading_history_pin">홈에 고정</string>
+    <string name="reading_history_unpin">고정 해제</string>
+    <string name="reading_history_open_folder">폴더 열기</string>
+    <string name="reading_history_pin_full">고정은 5개까지 할 수 있습니다.</string>
+    <string name="reading_folder_internal">내부 저장소</string>
+    <string name="reading_folder_sd_card">SD 카드</string>
+    <string name="viewer_file_info">파일 정보</string>
+    <string name="viewer_file_info_name">이름\n%s</string>
+    <string name="viewer_file_info_folder">위치\n%s</string>
+    <string name="viewer_file_info_size">크기\n%1$s (%2$s 바이트)</string>
+    <string name="viewer_file_info_time">수정한 시각\n%s</string>
+    <string name="viewer_file_info_copy_path">경로 복사</string>
+</resources>

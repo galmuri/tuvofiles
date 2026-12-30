@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_file_list_extension_column_title">확장자 분리 표시</string>
+    <string name="settings_file_list_extension_column_summary">목록 보기에서 확장자를 오른쪽 열에 파일 종류별 색으로 표시</string>
+    <string name="file_list_action_extension_column">확장자 분리 표시</string>
+</resources>

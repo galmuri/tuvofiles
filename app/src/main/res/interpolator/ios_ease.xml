@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The curve that the screens of an iPhone move with: fast at the start, then settling slowly. -->
+<pathInterpolator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:controlX1="0.32"
+    android:controlY1="0.72"
+    android:controlX2="0"
+    android:controlY2="1" />

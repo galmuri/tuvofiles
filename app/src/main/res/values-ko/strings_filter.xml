@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_filter_all">전체</string>
+    <string name="file_filter_document">문서</string>
+    <string name="file_filter_development">개발</string>
+    <string name="file_filter_photo">사진</string>
+    <string name="file_filter_media">영상·음악</string>
+    <string name="file_filter_archive">압축·APK</string>
+    <string name="settings_file_list_filter_bar_title">분류 필터 표시</string>
+    <string name="settings_file_list_filter_bar_summary">목록 위에 폴더에 있는 파일 종류와 많은 확장자를 개수와 함께 칩으로 표시</string>
+    <string name="file_list_action_filter_bar">분류 필터</string>
+    <string name="settings_file_list_quick_bar_title">필터를 화면 아래에 표시</string>
+    <string name="settings_file_list_quick_bar_summary">필터 칩을 엄지가 닿는 하단으로 옮깁니다. 검색/보기/정렬은 상단 그대로입니다</string>
+    <string name="file_list_quick_search">검색</string>
+    <string name="file_list_quick_view">보기</string>
+    <string name="file_list_quick_sort">정렬</string>
+</resources>

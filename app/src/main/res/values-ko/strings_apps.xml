@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="apps_title">앱 관리</string>
+    <string name="apps_user">사용자 앱</string>
+    <string name="apps_system">시스템 앱</string>
+    <string name="apps_all">전체</string>
+    <string name="apps_sort">정렬</string>
+    <string name="apps_sort_name">이름</string>
+    <string name="apps_sort_size">APK 크기</string>
+    <string name="apps_sort_installed">설치일</string>
+    <string name="apps_sort_updated">업데이트일</string>
+    <string name="apps_backup_all">표시된 앱 모두 백업</string>
+    <string name="apps_backing_up">복사 중…</string>
+    <string name="apps_info_format">앱 %1$d개 · APK 합계 %2$s</string>
+    <string name="apps_detail_format">v%1$s · %2$s · %3$s</string>
+    <string name="apps_empty">앱이 없습니다.</string>
+    <string name="apps_info">앱 정보</string>
+    <string name="apps_launch">앱 실행</string>
+    <string name="apps_backup">APK 백업</string>
+    <string name="apps_uninstall">삭제</string>
+    <string name="apps_backed_up_format">저장했습니다: %1$s</string>
+    <string name="apps_backed_up_all_format">앱 %1$d개를 %2$s에 저장했습니다</string>
+    <string name="apps_confirm_all_format">앱 %1$d개(%2$s)를 Download/%3$s 폴더에 복사할까요?</string>
+    <string name="apps_backup_folder">APK백업</string>
+    <string name="apps_failed_format">실패: %1$s</string>
+    <string name="apps_no_launch">실행할 화면이 없는 앱입니다.</string>
+    <string name="apps_details">버전·권한·서명 보기</string>
+</resources>

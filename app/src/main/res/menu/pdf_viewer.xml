@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_search"
+        android:title="@string/pdf_viewer_search"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_edit"
+        android:title="@string/pdf_viewer_edit"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_finger_draws"
+        android:title="@string/pdf_viewer_finger_draws"
+        android:checkable="true"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_edit_help"
+        android:title="@string/pdf_viewer_edit_help"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_save_as"
+        android:title="@string/pdf_viewer_save_as"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_extract_pages"
+        android:title="@string/pdf_viewer_extract"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_go_back"
+        android:title="@string/pdf_viewer_go_back"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_bookmarks"
+        android:title="@string/pdf_viewer_bookmarks"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_thumbnails"
+        android:title="@string/pdf_viewer_thumbnails"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_outline"
+        android:title="@string/pdf_viewer_outline"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_go_to_page"
+        android:title="@string/pdf_viewer_go_to_page"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_fit_width"
+        android:title="@string/pdf_viewer_fit_width"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_fit_page"
+        android:title="@string/pdf_viewer_fit_page"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_rotate"
+        android:title="@string/pdf_viewer_rotate"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_night"
+        android:title="@string/pdf_viewer_night"
+        android:checkable="true"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_keep_screen_on"
+        android:title="@string/pdf_viewer_keep_screen_on"
+        android:checkable="true"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_print"
+        android:title="@string/pdf_viewer_print"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_share_screen"
+        android:title="@string/pdf_viewer_share_screen"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_share"
+        android:title="@string/pdf_viewer_share"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_open_with"
+        android:title="@string/pdf_viewer_open_with"
+        app:showAsAction="never" />
+</menu>

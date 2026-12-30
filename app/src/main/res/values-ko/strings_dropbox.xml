@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_add_storage_dropbox">Dropbox</string>
+    <string name="storage_edit_dropbox_title_add">Dropbox 추가</string>
+    <string name="storage_edit_dropbox_title_edit">Dropbox 편집</string>
+    <string name="storage_edit_dropbox_help">1. 본인 Dropbox 앱의 App key를 입력합니다.\n2. 승인 페이지를 열고 접근을 허용합니다.\n3. 표시된 코드를 복사해 여기에 붙여넣습니다.</string>
+    <string name="storage_edit_dropbox_app_key">App key</string>
+    <string name="storage_edit_dropbox_app_key_error">App key를 입력하세요 (영문 소문자와 숫자)</string>
+    <string name="storage_edit_dropbox_authorize">승인 페이지 열기</string>
+    <string name="storage_edit_dropbox_code">코드</string>
+    <string name="storage_edit_dropbox_code_error">코드를 붙여넣으세요</string>
+    <string name="storage_edit_dropbox_open_page_first">승인 페이지를 먼저 열고 새 코드를 붙여넣으세요</string>
+    <string name="storage_edit_dropbox_name">이름 (선택)</string>
+    <string name="storage_edit_dropbox_connect_and_add">연결 후 추가</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_edit"
+        android:title="@string/hwp_viewer_edit"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_search"
+        android:title="@string/pdf_viewer_search"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_go_to_page"
+        android:title="@string/pdf_viewer_go_to_page"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_trim"
+        android:title="@string/hwp_viewer_trim"
+        android:checkable="true"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_night"
+        android:title="@string/pdf_viewer_night"
+        android:checkable="true"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_keep_screen_on"
+        android:title="@string/pdf_viewer_keep_screen_on"
+        android:checkable="true"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_print"
+        android:title="@string/pdf_viewer_print"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_share"
+        android:title="@string/pdf_viewer_share"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_open_with"
+        android:title="@string/pdf_viewer_open_with"
+        app:showAsAction="never" />
+</menu>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_find"
+        android:icon="@drawable/search_icon_control_normal_24dp"
+        android:title="@string/dev_find"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_find_previous"
+        android:title="@string/notepad_previous"
+        app:showAsAction="always|withText" />
+
+    <item
+        android:id="@+id/action_find_next"
+        android:title="@string/notepad_next"
+        app:showAsAction="always|withText" />
+
+    <item
+        android:id="@+id/action_filter"
+        android:title="@string/dev_log_filter"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_keywords"
+        android:title="@string/dev_keywords"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_clear_filter"
+        android:title="@string/dev_log_clear_filter"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_go_to_line"
+        android:title="@string/notepad_go_to_line"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_go_to_start"
+        android:title="@string/dev_go_to_start"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_go_to_end"
+        android:title="@string/dev_go_to_end"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_reload"
+        android:title="@string/dev_reload"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_text_larger"
+        android:title="@string/notepad_text_larger"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_text_smaller"
+        android:title="@string/notepad_text_smaller"
+        app:showAsAction="never" />
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/action_read_utf8"
+            android:title="@string/notepad_encoding_utf8" />
+
+        <item
+            android:id="@+id/action_read_korean"
+            android:title="@string/notepad_encoding_korean" />
+    </group>
+</menu>

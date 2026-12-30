@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The screen below moves a little to the left and gets darker, as the new one comes over it. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/ios_ease">
+    <translate
+        android:duration="340"
+        android:fromXDelta="0%"
+        android:toXDelta="-28%" />
+    <alpha
+        android:duration="340"
+        android:fromAlpha="1"
+        android:toAlpha="0.86" />
+</set>

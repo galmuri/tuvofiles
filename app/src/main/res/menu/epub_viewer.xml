@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_toc"
+        android:title="@string/epub_viewer_toc"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_bookmarks"
+        android:title="@string/notepad_bookmarks"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_search"
+        android:title="@string/pdf_viewer_search"
+        android:icon="@drawable/search_icon_control_normal_24dp"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_larger"
+        android:title="@string/sheet_viewer_larger"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_smaller"
+        android:title="@string/sheet_viewer_smaller"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_font"
+        android:title="@string/viewer_font_title"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_gap_more"
+        android:title="@string/epub_viewer_gap_more"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_gap_less"
+        android:title="@string/epub_viewer_gap_less"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_night"
+        android:title="@string/pdf_viewer_night"
+        android:checkable="true"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_keep_screen_on"
+        android:title="@string/pdf_viewer_keep_screen_on"
+        android:checkable="true"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_print"
+        android:title="@string/pdf_viewer_print"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_share"
+        android:title="@string/pdf_viewer_share"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_open_with"
+        android:title="@string/pdf_viewer_open_with"
+        app:showAsAction="never" />
+</menu>

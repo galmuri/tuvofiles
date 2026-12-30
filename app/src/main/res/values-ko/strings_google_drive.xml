@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_add_storage_google_drive">Google Drive</string>
+    <string name="storage_edit_google_drive_title_add">Google Drive 추가</string>
+    <string name="storage_edit_google_drive_title_edit">Google Drive 편집</string>
+    <string name="storage_edit_google_drive_help">1. Google Cloud에서 만든 \"데스크톱 앱\" OAuth 클라이언트의 ID와 비밀번호를 입력합니다.\n2. 승인 페이지를 열고 접근을 허용합니다.\n3. 앱으로 돌아오면 자동으로 연결됩니다. 안 되면 브라우저 주소창의 주소(127.0.0.1로 시작)를 복사해 아래 칸에 붙여넣습니다.</string>
+    <string name="storage_edit_google_drive_client_id">클라이언트 ID</string>
+    <string name="storage_edit_google_drive_client_id_error">.apps.googleusercontent.com 으로 끝나는 클라이언트 ID를 입력하세요</string>
+    <string name="storage_edit_google_drive_client_secret">클라이언트 보안 비밀번호</string>
+    <string name="storage_edit_google_drive_client_secret_error">클라이언트 보안 비밀번호를 입력하세요</string>
+    <string name="storage_edit_google_drive_authorize">승인 페이지 열기</string>
+    <string name="storage_edit_google_drive_code">코드 또는 주소 (자동 입력)</string>
+    <string name="storage_edit_google_drive_code_error">코드나 주소를 붙여넣으세요</string>
+    <string name="storage_edit_google_drive_open_page_first">승인 페이지를 먼저 여세요</string>
+    <string name="storage_edit_google_drive_name">이름 (선택)</string>
+    <string name="storage_edit_google_drive_connect_and_add">연결 후 추가</string>
+    <string name="storage_edit_google_drive_done_page">승인되었습니다. 파일 관리자 앱으로 돌아가세요.</string>
+</resources>

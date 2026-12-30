@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="apk_info_title">APK information</string>
+    <string name="apk_info_install">Install</string>
+    <string name="apk_info_failed_format">Couldn\'t read it: %1$s</string>
+    <string name="apk_info_not_apk">This file isn\'t an APK, or it can\'t be read here.</string>
+    <string name="apk_info_name">Name</string>
+    <string name="apk_info_package">Package</string>
+    <string name="apk_info_version">Version</string>
+    <string name="apk_info_min_sdk">Lowest Android</string>
+    <string name="apk_info_target_sdk">Made for</string>
+    <string name="apk_info_size">Size</string>
+    <string name="apk_info_installed">Installed</string>
+    <string name="apk_info_updated">Updated</string>
+    <string name="apk_info_splits">Split files</string>
+    <string name="apk_info_flags">Flags</string>
+    <string name="apk_info_abis">Processors</string>
+    <string name="apk_info_none">None</string>
+    <string name="apk_info_sha256">SHA-256 of the file</string>
+    <string name="apk_info_permissions">Permissions</string>
+    <string name="apk_info_dangerous">Asks the user first: %1$d</string>
+    <string name="apk_info_other_permissions">Others: %1$d</string>
+    <string name="apk_info_signature">Signature</string>
+    <string name="apk_info_unsigned">Not signed</string>
+    <string name="apk_info_unreadable">The certificate can\'t be read.</string>
+    <string name="apk_info_subject">Owner</string>
+    <string name="apk_info_issuer">Issuer</string>
+    <string name="apk_info_valid">Valid</string>
+    <string name="apk_info_algorithm">Algorithm</string>
+    <string name="apk_info_show">App information</string>
+</resources>

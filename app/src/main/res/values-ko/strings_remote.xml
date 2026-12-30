@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_locked_error">이 원격 서버는 읽기 전용입니다. 경로 아래의 잠금 줄을 눌러 먼저 잠금을 해제하세요.</string>
+    <string name="remote_bar_locked">읽기 전용 · 눌러서 잠금 해제</string>
+    <string name="remote_bar_unlocked">쓰기 허용 중 · 눌러서 다시 잠금</string>
+    <string name="remote_bar_unprotected">보호 꺼짐 · 삭제 주의</string>
+    <string name="remote_protection_settings">이 서버의 보호 설정</string>
+    <string name="remote_protection_on_message">이 서버는 잠금을 풀기 전까지 읽기 전용이며, 화면이 꺼지거나 앱을 끄면 다시 잠깁니다.\n\n보호를 끄면 항상 수정할 수 있게 됩니다. 삭제할 때의 확인은 그대로 나옵니다.</string>
+    <string name="remote_protection_off_message">보호가 꺼져 있어 이 서버는 언제든 수정할 수 있습니다.</string>
+    <string name="remote_protection_turn_off">보호 끄기</string>
+    <string name="remote_protection_turn_on">보호 켜기</string>
+    <string name="remote_unlock_title">원격 서버 잠금 해제</string>
+    <string name="remote_unlock_use_screen_lock">PIN·패턴 사용</string>
+    <string name="remote_unlock_no_screen_lock_format">%1$s\n\n휴대폰에 화면 잠금이 없어 이 확인만 거칩니다.</string>
+    <string name="remote_unlock_confirm">잠금 해제</string>
+    <string name="remote_delete_title">원격 서버에서 삭제</string>
+    <string name="remote_delete_server_format">서버: %1$s</string>
+    <string name="remote_delete_warning">원격 서버에서 삭제하면 복구할 수 없습니다.</string>
+    <string name="remote_delete_acknowledge">복구할 수 없음을 확인했습니다</string>
+    <string name="remote_delete_button">삭제</string>
+    <string name="remote_read_locked_error">이 서버는 열기 전에 본인 확인(지문·화면 잠금)이 필요합니다.</string>
+    <string name="remote_read_unlock_button">본인 확인</string>
+    <string name="remote_read_protection_turn_off">확인 없이 열기</string>
+    <string name="remote_read_protection_turn_on">열 때 본인 확인</string>
+    <string name="remote_disconnect">연결 해제</string>
+</resources>

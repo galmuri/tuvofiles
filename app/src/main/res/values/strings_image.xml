@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <string name="image_rotate">Rotate</string>
+    <string name="image_print">Print</string>
+    <string name="image_print_preparing">Preparing to print…</string>
+    <string name="image_details_title">Photo information</string>
+    <string name="image_details_map">View on map</string>
+    <string name="image_details_name">Name</string>
+    <string name="image_details_folder">Folder</string>
+    <string name="image_details_size">File size</string>
+    <string name="image_details_modified">Modified</string>
+    <string name="settings_image_open_in_app_title">Open pictures in this app</string>
+    <string name="settings_image_open_in_app_summary">Show pictures right away in the built-in viewer instead of asking which app to use</string>
+</resources>

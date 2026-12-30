@@ -1,0 +1,27 @@
+/.gradle/
+/.idea/
+/.kotlin/
+/build/
+/captures/
+/local.properties
+/signing.jks
+/signing.properties
+.DS_Store
+*.iml
+/signing/
+/out/
+*.jks
+*.keystore
+*.p12
+/app/release/
+
+# Personal work notes and local helpers, not for publishing
+/doc/
+/noquickedit.ps1
+
+# Credentials, wherever they are put
+client_secret*.json
+google-services.json
+signing*.properties
+!signing.properties.example
+*.pem

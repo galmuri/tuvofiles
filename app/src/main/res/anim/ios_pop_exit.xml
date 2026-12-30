@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The screen that is left slides out to the right. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/ios_ease">
+    <translate
+        android:duration="340"
+        android:fromXDelta="0%"
+        android:toXDelta="100%" />
+</set>

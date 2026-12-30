@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- The items of the sort menu, as a popup of the quick bar. Same ids as file_list.xml. -->
+
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+        <group
+            android:id="@+id/group_sort"
+            android:checkableBehavior="single">
+            <item
+                android:id="@+id/action_sort_by_name"
+                android:title="@string/file_list_action_sort_by_name" />
+            <item
+                android:id="@+id/action_sort_by_type"
+                android:title="@string/file_list_action_sort_by_type" />
+            <item
+                android:id="@+id/action_sort_by_size"
+                android:title="@string/file_list_action_sort_by_size" />
+            <item
+                android:id="@+id/action_sort_by_last_modified"
+                android:title="@string/file_list_action_sort_by_last_modified" />
+            <item
+                android:id="@+id/action_sort_order_ascending"
+                android:checkable="true"
+                android:title="@string/file_list_action_sort_order_ascending" />
+            <item
+                android:id="@+id/action_sort_directories_first"
+                android:checkable="true"
+                android:title="@string/file_list_action_sort_directories_first" />
+        </group>
+        <item
+            android:id="@+id/action_view_sort_path_specific"
+            android:checkable="true"
+            android:title="@string/file_list_action_view_sort_path_specific" />
+    </menu>

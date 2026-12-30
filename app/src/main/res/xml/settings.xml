@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
+  ~ All Rights Reserved.
+  -->
+
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/settings_group_theme">
+        <me.zhanghai.android.files.settings.LocalePreference
+            android:key="@string/pref_key_locale"
+            android:title="@string/settings_locale_title" />
+
+        <me.zhanghai.android.files.theme.custom.ThemeColorPreference
+            android:key="@string/pref_key_theme_color"
+            android:title="@string/settings_theme_color_title"
+            android:defaultValue="@string/pref_default_value_theme_color"
+            android:dependency="@string/pref_key_material_design_3"
+            android:summary="@string/settings_theme_color_summary" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_material_design_3"
+            android:title="@string/settings_material_design_3_title"
+            android:defaultValue="@bool/pref_default_value_material_design_3"
+            android:disableDependentsState="true" />
+
+        <rikka.preference.SimpleMenuPreference
+            android:key="@string/pref_key_night_mode"
+            android:title="@string/settings_night_mode_title"
+            android:defaultValue="@string/pref_default_value_night_mode"
+            android:entries="@array/settings_night_mode_entries"
+            android:entryValues="@array/pref_entry_values_night_mode"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_black_night_mode"
+            android:title="@string/settings_black_night_mode"
+            android:defaultValue="@bool/pref_default_value_black_night_mode" />
+
+        <Preference
+            android:key="@string/pref_key_background_image"
+            android:title="@string/settings_background_image_title"
+            android:summary="@string/settings_background_image_summary"
+            android:persistent="false" />
+
+        <Preference
+            android:key="@string/pref_key_remove_background_image"
+            android:title="@string/settings_remove_background_image_title"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/settings_group_font">
+        <Preference
+            android:key="@string/pref_key_app_font"
+            android:title="@string/settings_app_font_title"
+            android:summary="@string/settings_app_font_summary"
+            android:persistent="false" />
+
+        <rikka.preference.SimpleMenuPreference
+            android:key="@string/pref_key_file_list_text_size"
+            android:title="@string/settings_file_list_text_size_title"
+            android:defaultValue="@string/pref_default_value_file_list_text_size"
+            android:entries="@array/pref_entries_file_list_text_size"
+            android:entryValues="@array/pref_entry_values_file_list_text_size"
+            app:useSimpleSummaryProvider="true" />
+
+        <rikka.preference.SimpleMenuPreference
+            android:key="@string/pref_key_ui_scale"
+            android:title="@string/settings_ui_scale_title"
+            android:defaultValue="@string/pref_default_value_ui_scale"
+            android:entries="@array/pref_entries_ui_scale"
+            android:entryValues="@array/pref_entry_values_ui_scale"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/settings_group_file_list">
+        <rikka.preference.SimpleMenuPreference
+            android:key="@string/pref_key_file_list_spacing"
+            android:title="@string/settings_file_list_spacing_title"
+            android:defaultValue="@string/pref_default_value_file_list_spacing"
+            android:entries="@array/settings_file_list_spacing_entries"
+            android:entryValues="@array/pref_entry_values_file_list_spacing"
+            app:useSimpleSummaryProvider="true" />
+
+        <rikka.preference.SimpleMenuPreference
+            android:key="@string/pref_key_file_name_lines"
+            android:title="@string/settings_file_name_lines_title"
+            android:defaultValue="@string/pref_default_value_file_name_lines"
+            android:entries="@array/pref_entry_values_file_name_lines"
+            android:entryValues="@array/pref_entry_values_file_name_lines"
+            app:useSimpleSummaryProvider="true" />
+
+        <rikka.preference.SimpleMenuPreference
+            android:key="@string/pref_key_file_name_ellipsize"
+            android:title="@string/settings_file_name_ellipsize_title"
+            android:defaultValue="@string/pref_default_value_file_name_ellipsize"
+            android:entries="@array/settings_file_name_ellipsize_entries"
+            android:entryValues="@array/pref_entry_values_file_name_ellipsize"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_file_list_extension_column"
+            android:title="@string/settings_file_list_extension_column_title"
+            android:summary="@string/settings_file_list_extension_column_summary"
+            android:defaultValue="@bool/pref_default_value_file_list_extension_column" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_file_list_directory_size"
+            android:title="@string/settings_file_list_directory_size_title"
+            android:summary="@string/settings_file_list_directory_size_summary"
+            android:defaultValue="@bool/pref_default_value_file_list_directory_size" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_file_list_filter_bar"
+            android:title="@string/settings_file_list_filter_bar_title"
+            android:summary="@string/settings_file_list_filter_bar_summary"
+            android:defaultValue="@bool/pref_default_value_file_list_filter_bar" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_file_list_show_hidden_files"
+            android:title="@string/settings_show_hidden_files_title"
+            android:summary="@string/settings_show_hidden_files_summary"
+            android:defaultValue="@bool/pref_default_value_file_list_show_hidden_files" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_file_list_ignore_nomedia"
+            android:title="@string/settings_ignore_nomedia_title"
+            android:summary="@string/settings_ignore_nomedia_summary"
+            android:defaultValue="@bool/pref_default_value_file_list_ignore_nomedia" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_show_pdf_thumbnail_pre_28"
+            android:title="@string/settings_show_pdf_thumbnail_pre_28_title"
+            android:defaultValue="@bool/pref_default_value_show_pdf_thumbnail_pre_28"
+            android:summary="@string/settings_show_pdf_thumbnail_pre_28_summary"
+            app:isPreferenceVisible="@bool/pref_visible_show_pdf_thumbnail_pre_28" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_file_list_animation"
+            android:title="@string/settings_file_list_animation_title"
+            android:defaultValue="@bool/pref_default_value_file_list_animation" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/settings_group_tabs_storage">
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_tabs_restore"
+            android:title="@string/settings_tabs_restore_title"
+            android:summary="@string/settings_tabs_restore_summary"
+            android:defaultValue="@bool/pref_default_value_tabs_restore" />
+
+        <rikka.preference.SimpleMenuPreference
+            android:key="@string/pref_key_tabs_max"
+            android:title="@string/settings_tabs_max_title"
+            android:defaultValue="@string/pref_default_value_tabs_max"
+            android:entries="@array/pref_entry_values_tabs_max"
+            android:entryValues="@array/pref_entry_values_tabs_max"
+            app:useSimpleSummaryProvider="true" />
+
+        <me.zhanghai.android.files.settings.DefaultDirectoryPreference
+            android:key="@string/pref_key_file_list_default_directory"
+            android:title="@string/settings_default_directory_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <me.zhanghai.android.files.settings.StoragesPreference
+            android:title="@string/settings_storages_title"
+            android:summary="@string/settings_storages_summary_empty" />
+
+        <me.zhanghai.android.files.settings.StandardDirectoriesPreference
+            android:title="@string/settings_standard_directories_title"
+            android:summary="@string/settings_standard_directories_summary_empty" />
+
+        <me.zhanghai.android.files.settings.BookmarkDirectoriesPreference
+            android:title="@string/settings_bookmark_directories_title"
+            android:summary="@string/settings_bookmark_directories_summary_empty" />
+
+        <me.zhanghai.android.files.settings.RootStrategyPreference
+            android:key="@string/pref_key_root_strategy"
+            android:title="@string/settings_root_strategy_title"
+            android:defaultValue="@string/pref_default_value_root_strategy"
+            android:entries="@array/settings_root_strategy_entries"
+            android:entryValues="@array/pref_entry_values_root_strategy"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/settings_group_open_transfer">
+        <rikka.preference.SimpleMenuPreference
+            android:key="@string/pref_key_open_apk_default_action"
+            android:title="@string/settings_open_apk_default_action_title"
+            android:defaultValue="@string/pref_default_value_open_apk_default_action"
+            android:entries="@array/settings_open_apk_default_action_entries"
+            android:entryValues="@array/pref_entry_values_open_apk_default_action"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_image_open_in_app"
+            android:title="@string/settings_image_open_in_app_title"
+            android:summary="@string/settings_image_open_in_app_summary"
+            android:defaultValue="@bool/pref_default_value_image_open_in_app" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_pdf_open_in_app"
+            android:title="@string/settings_pdf_open_in_app_title"
+            android:summary="@string/settings_pdf_open_in_app_summary"
+            android:defaultValue="@bool/pref_default_value_pdf_open_in_app" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_video_open_in_app"
+            android:title="@string/settings_video_open_in_app_title"
+            android:summary="@string/settings_video_open_in_app_summary"
+            android:defaultValue="@bool/pref_default_value_video_open_in_app" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_video_auto_next"
+            android:title="@string/settings_video_auto_next_title"
+            android:summary="@string/settings_video_auto_next_summary"
+            android:defaultValue="@bool/pref_default_value_video_auto_next" />
+
+        <me.zhanghai.android.files.settings.CharsetPreference
+            android:key="@string/pref_key_archive_file_name_encoding"
+            android:title="@string/settings_archive_file_name_encoding_title"
+            android:defaultValue="@string/pref_default_value_archive_file_name_encoding"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_transfer_keep_screen_on"
+            android:title="@string/transfer_keep_screen_on"
+            android:summary="@string/settings_transfer_keep_screen_on_summary"
+            android:defaultValue="@bool/pref_default_value_transfer_keep_screen_on" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/settings_group_remote">
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_read_remote_files_for_thumbnail"
+            android:title="@string/settings_read_remote_files_for_thumbnail_title"
+            android:defaultValue="@bool/pref_default_value_read_remote_files_for_thumbnail" />
+
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_ftp_upload_check"
+            android:title="@string/ftp_upload_check_title"
+            android:summary="@string/ftp_upload_check_summary"
+            android:defaultValue="@bool/pref_default_value_ftp_upload_check" />
+
+        <Preference
+            android:key="@string/pref_key_ftp_trusted_certificates"
+            android:title="@string/settings_ftp_trusted_certificates_title"
+            android:summary="@string/settings_ftp_trusted_certificates_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/trash_title">
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_trash_enabled"
+            android:title="@string/settings_trash_enabled_title"
+            android:summary="@string/settings_trash_enabled_summary"
+            android:defaultValue="@bool/pref_default_value_trash_enabled" />
+
+        <rikka.preference.SimpleMenuPreference
+            android:key="@string/pref_key_trash_retention"
+            android:title="@string/settings_trash_retention_title"
+            android:defaultValue="@string/pref_default_value_trash_retention"
+            android:entries="@array/settings_trash_retention_entries"
+            android:entryValues="@array/pref_entry_values_trash_retention"
+            app:useSimpleSummaryProvider="true" />
+
+        <Preference
+            android:key="@string/pref_key_open_trash"
+            android:title="@string/settings_open_trash_title"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/backup_category">
+
+        <Preference
+            android:key="@string/pref_key_backup_settings"
+            android:title="@string/backup_title"
+            android:summary="@string/backup_summary"
+            android:persistent="false" />
+
+        <Preference
+            android:key="@string/pref_key_restore_settings"
+            android:title="@string/restore_title"
+            android:summary="@string/restore_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/settings_reset_category">
+
+        <Preference
+            android:key="@string/pref_key_reset_settings"
+            android:title="@string/settings_reset_title"
+            android:summary="@string/settings_reset_summary"
+            android:persistent="false" />
+
+        <Preference
+            android:key="@string/pref_key_full_reset"
+            android:title="@string/settings_full_reset_title"
+            android:summary="@string/settings_full_reset_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

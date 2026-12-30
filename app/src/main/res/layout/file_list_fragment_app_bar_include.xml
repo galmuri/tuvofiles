@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
+  ~ All Rights Reserved.
+  -->
+
+<merge
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- app:statusBarBackground is broken when scrolling. -->
+    <me.zhanghai.android.files.ui.CoordinatorAppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?colorAppBarSurface"
+        android:theme="?actionBarTheme"
+        app:liftOnScroll="true"
+        app:liftOnScrollTargetViewId="@id/recyclerView">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_scrollFlags="@integer/file_list_toolbar_scroll_flags">
+
+            <me.zhanghai.android.files.ui.CrossfadeSubtitleToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/file_list_toolbar_height"
+                android:paddingStart="@dimen/file_list_toolbar_padding_start"
+                android:paddingEnd="@dimen/file_list_toolbar_padding_end_with_overflow"
+                app:navigationIcon="@drawable/menu_icon_control_normal_24dp"
+                app:navigationContentDescription="@string/open_navigation_drawer"
+                app:popupTheme="?actionBarPopupTheme"
+                app:titleTextAppearance="@style/TextAppearance.MaterialFiles.BottomBarTitle"
+                app:subtitleTextAppearance="@style/TextAppearance.AppCompat.Widget.ActionBar.Subtitle.Small" />
+
+            <me.zhanghai.android.files.ui.OverlayToolbar
+                android:id="@+id/overlayToolbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/file_list_toolbar_height"
+                android:paddingStart="@dimen/file_list_toolbar_padding_start"
+                android:paddingEnd="@dimen/file_list_toolbar_padding_end_with_overflow"
+                android:background="?colorAppBarSurface"
+                android:visibility="gone"
+                app:navigationIcon="@drawable/close_icon_control_normal_24dp"
+                app:popupTheme="?actionBarPopupTheme"
+                app:titleTextAppearance="@style/TextAppearance.MaterialFiles.BottomBarTitle" />
+        </FrameLayout>
+
+        <me.zhanghai.android.files.filelist.BreadcrumbLayout
+            android:id="@+id/breadcrumbLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/content_start_margin_minus_12dp"
+            android:paddingEnd="@dimen/screen_edge_margin_minus_12dp" />
+
+        <!-- Shown while searching by name: whether the folders below are searched as well. -->
+        <CheckBox
+            android:id="@+id/searchSubfoldersCheck"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:minHeight="48dp"
+            android:text="@string/file_list_search_subfolders"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+        <!--
+          ~ The filter chips, as high as the path above, with a gap below that no list row reaches,
+          ~ so that a sideways swipe on the chips never lands on the files.
+          -->
+        <LinearLayout
+            android:id="@+id/filterBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <me.zhanghai.android.files.filelist.FilterBarScrollView
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/filter_bar_height"
+                android:scrollbars="none">
+
+                <me.zhanghai.android.files.filelist.FilterGroupLayout
+                    android:id="@+id/filterGroup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/screen_edge_margin_minus_12dp"
+                    android:paddingEnd="@dimen/screen_edge_margin" />
+            </me.zhanghai.android.files.filelist.FilterBarScrollView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="4dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/remoteLockBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/remoteLockText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:gravity="center_vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:drawablePadding="10dp"
+                android:background="?selectableItemBackground"
+                android:textColor="@color/remote_bar_text"
+                android:textSize="17sp" />
+
+            <ImageButton
+                android:id="@+id/remoteLockSettingsButton"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:contentDescription="@string/remote_protection_settings"
+                android:src="@drawable/remote_settings_icon" />
+        </LinearLayout>
+    </me.zhanghai.android.files.ui.CoordinatorAppBarLayout>
+</merge>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <string name="image_rotate">회전</string>
+    <string name="image_print">인쇄</string>
+    <string name="image_print_preparing">인쇄를 준비하는 중…</string>
+    <string name="image_details_title">사진 정보</string>
+    <string name="image_details_map">지도 보기</string>
+    <string name="image_details_name">이름</string>
+    <string name="image_details_folder">폴더</string>
+    <string name="image_details_size">용량</string>
+    <string name="image_details_modified">수정한 날짜</string>
+    <string name="settings_image_open_in_app_title">사진을 이 앱에서 바로 열기</string>
+    <string name="settings_image_open_in_app_summary">앱 선택 창 없이 내장 이미지 뷰어로 보여 줍니다</string>
+</resources>

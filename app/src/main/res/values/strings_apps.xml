@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="apps_title">App manager</string>
+    <string name="apps_user">User apps</string>
+    <string name="apps_system">System apps</string>
+    <string name="apps_all">All</string>
+    <string name="apps_sort">Sort by</string>
+    <string name="apps_sort_name">Name</string>
+    <string name="apps_sort_size">Size of the APK</string>
+    <string name="apps_sort_installed">Installed</string>
+    <string name="apps_sort_updated">Updated</string>
+    <string name="apps_backup_all">Back up all shown apps</string>
+    <string name="apps_backing_up">Copying…</string>
+    <string name="apps_info_format">%1$d apps · APK %2$s</string>
+    <string name="apps_detail_format">v%1$s · %2$s · %3$s</string>
+    <string name="apps_empty">No app found.</string>
+    <string name="apps_info">App info</string>
+    <string name="apps_launch">Open the app</string>
+    <string name="apps_backup">Back up the APK</string>
+    <string name="apps_uninstall">Uninstall</string>
+    <string name="apps_backed_up_format">Saved: %1$s</string>
+    <string name="apps_backed_up_all_format">Saved %1$d apps in %2$s</string>
+    <string name="apps_confirm_all_format">Copy %1$d apps (%2$s) to the folder Download/%3$s?</string>
+    <string name="apps_backup_folder">APK backup</string>
+    <string name="apps_failed_format">Failed: %1$s</string>
+    <string name="apps_no_launch">This app has no screen to open.</string>
+    <string name="apps_details">Version, permissions, signature</string>
+</resources>

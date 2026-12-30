@@ -1,0 +1,102 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: sans-serif; }
+body { display: flex; flex-direction: column; background: #fff; color: #111; }
+body.night { filter: invert(0.9) hue-rotate(180deg); }
+/* The filter doesn't reach behind the page. */
+body.night, html:has(body.night) { background: #fff; }
+
+#grid { flex: 1; min-height: 0; position: relative; overflow: auto; background: #e9e5de;
+  touch-action: pan-x pan-y; overscroll-behavior: contain; }
+#content { position: relative; background: #fff; overflow: clip; }
+
+/* The cells, and above them the parts that stay while the others are scrolled. */
+.pane { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.fixed { display: block; width: 0; height: 0; overflow: visible; }
+#corner { position: sticky; left: 0; top: 0; z-index: 3; }
+#top { position: sticky; top: 0; z-index: 2; }
+#left { position: sticky; left: 0; z-index: 1; }
+.back { position: absolute; background: #fff; }
+
+.c { position: absolute; display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden; padding: 0 3px; background: #fff; border-right: 1px solid #d6d1c8;
+  border-bottom: 1px solid #d6d1c8; line-height: 1.25; white-space: pre; }
+.c span { display: block; overflow: hidden; flex-shrink: 0; }
+.c.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.c.cut span { text-overflow: ellipsis; }
+.h { position: absolute; display: flex; align-items: center; justify-content: center;
+  overflow: hidden; background: #ece7dd; color: #4d463c; border-right: 1px solid #bdb5a6;
+  border-bottom: 1px solid #bdb5a6; }
+.h.on { background: #d8caa8; color: #000; font-weight: bold; }
+.edge-x { border-right: 2px solid #8a7c62; }
+.edge-y { border-bottom: 2px solid #8a7c62; }
+.c.match { box-shadow: inset 0 0 0 100vmax rgba(255, 213, 0, 0.35); }
+.c.picked { outline: 2px solid #0a63c9; outline-offset: -2px; }
+.c.match.current { box-shadow: inset 0 0 0 100vmax rgba(255, 120, 0, 0.45);
+  outline: 3px solid #c25400; outline-offset: -3px; }
+
+#info { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px;
+  border-top: 1px solid #bdb5a6; background: #f6f3ec; font-size: 17px; }
+#info[hidden], #tabs[hidden] { display: none; }
+#detail { flex: 1; min-width: 0; max-height: 4.2em; overflow: auto; line-height: 1.4;
+  overflow-wrap: anywhere; user-select: text; }
+#value, #formula { white-space: pre-wrap; }
+#where { color: #6b5a30; margin-right: 8px; float: left; }
+#formula { color: #555; font-size: 15px; font-family: monospace; }
+#copy { flex-shrink: 0; min-width: 64px; min-height: 40px; font-size: 16px;
+  border: 1px solid #bdb5a6; border-radius: 6px; background: #fff; color: #111; }
+
+#tabs { display: flex; flex-shrink: 0; gap: 2px; overflow-x: auto; padding: 0 4px 2px;
+  background: #ece7dd; border-top: 1px solid #bdb5a6; }
+#tabs button { flex-shrink: 0; max-width: 70vw; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; min-height: 44px; min-width: 56px; padding: 0 14px; border: 0;
+  border-bottom: 3px solid transparent; background: transparent; color: #4d463c; font-size: 17px; }
+#tabs button.on { border-bottom-color: #8a6d2a; background: #fff; color: #000; font-weight: bold; }
+.failed { margin: auto; padding: 16px; color: #555; font-size: 16px; }
+
+/* The graph, over the whole page. */
+#graph { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
+  background: #fff; color: #111; font-size: 17px; }
+.g-bar { display: flex; align-items: center; gap: 12px; padding: 4px 8px;
+  background: #ece7dd; border-bottom: 1px solid #bdb5a6; }
+.g-bar b { font-size: 19px; }
+#graph button, #graph select { min-height: 44px; padding: 0 14px; font-size: 17px; color: #111;
+  border: 1px solid #bdb5a6; border-radius: 6px; background: #fff; }
+#graph button.on { background: #d8caa8; font-weight: bold; }
+#graph button:disabled { color: #999; }
+.g-xlabel { padding: 6px 8px 0; display: flex; align-items: center; gap: 8px; }
+.g-chips, .g-buttons { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px 0; }
+.g-chip.on { color: #fff !important; font-weight: bold; }
+.g-canvas { flex: 1; min-height: 160px; width: 100%; touch-action: none; display: block;
+  margin-top: 6px; }
+.g-info { flex-shrink: 0; max-height: 34vh; overflow: auto; padding: 6px 10px 10px;
+  border-top: 1px solid #bdb5a6; background: #f6f3ec; line-height: 1.5; user-select: text; }
+.g-range { color: #6b5a30; margin-bottom: 4px; }
+.g-line { overflow-wrap: anywhere; }
+.g-swatch { display: inline-block; width: 14px; height: 14px; margin-right: 8px;
+  border-radius: 3px; vertical-align: -1px; }
+.g-empty { padding: 24px 16px; color: #555; }
+
+#printArea { display: none; }
+@media print {
+  html, body { height: auto; overflow: visible; }
+  body, body.night { display: block; filter: none; background: #fff; color: #000; }
+  #grid, #info, #tabs, #graph { display: none !important; }
+  #printArea { display: block; }
+  #printArea h3 { margin: 0 0 6px; font: bold 12pt sans-serif; }
+  #printArea table { border-collapse: collapse; table-layout: fixed; font-family: sans-serif; }
+  #printArea td { padding: 1px 3px; border: 1px solid #bbb; white-space: pre-wrap; overflow-wrap: anywhere;
+    overflow: hidden; line-height: 1.25; }
+  #printArea tr { break-inside: avoid; }
+  #printArea thead { display: table-header-group; }
+  #printArea p { font: 10pt sans-serif; margin: 6px 0 0; }
+  #printArea .graphImage { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: contain; }
+  #printArea .swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #printArea .graphLines p { margin: 3px 0; }
+}
+
+/* The file manager background shows through behind the sheet. */
+@media screen {
+  html.wood, html.wood body, html.wood body.night, html.wood:has(body.night) { background: transparent !important; }
+  html.wood #grid { background: rgba(233, 229, 222, .55) !important; }
+}

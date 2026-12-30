@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_help_offline">The phone isn\'t connected to a network. Check Wi\u2011Fi or mobile data.</string>
+    <string name="connection_help_host_not_found">The server address can\'t be found. Check the address and your network.</string>
+    <string name="connection_help_unreachable">The server can\'t be reached from this network.</string>
+    <string name="connection_help_refused">The server refused the connection. Check that it\'s running and the port is right.</string>
+    <string name="connection_help_timeout">The server didn\'t answer in time.</string>
+    <string name="connection_help_security">A secure connection couldn\'t be made. Check the protocol and the certificate.</string>
+    <string name="connection_help_login_failed">Signing in failed. Check the user name and password.</string>
+    <string name="connection_help_no_permission">You don\'t have permission to open this folder.</string>
+    <string name="connection_help_not_found">This folder doesn\'t exist. It may have been moved or deleted.</string>
+    <string name="connection_help_disconnected">The connection was lost.</string>
+    <string name="connection_help_other">This folder couldn\'t be opened.</string>
+    <string name="connection_help_hint_vpn_off">This is a home network address. Away from home, turn on the VPN.</string>
+    <string name="connection_help_hint_vpn_on">The VPN is on. Check that it\'s passing traffic and the server is on.</string>
+    <string name="connection_help_retry">Try again</string>
+    <string name="connection_help_settings">Connection settings</string>
+    <string name="connection_help_details">Details</string>
+    <string name="connection_help_certificate">The server certificate has not been accepted yet. Check it, then connect.</string>
+    <string name="connection_help_certificate_changed">The server certificate is different from the one you accepted before. Check it carefully.</string>
+    <string name="connection_help_check_certificate">Check certificate</string>
+</resources>

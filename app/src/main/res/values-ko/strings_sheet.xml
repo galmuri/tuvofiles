@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sheet_viewer_title">표 보기 (XLSX, CSV)</string>
+    <string name="sheet_viewer_hold_row">위쪽 행 고정</string>
+    <string name="sheet_viewer_hold_column">왼쪽 열 고정</string>
+    <string name="sheet_viewer_hidden">숨긴 행·열·시트 보기</string>
+    <string name="sheet_viewer_larger">글자 크게</string>
+    <string name="sheet_viewer_smaller">글자 작게</string>
+    <string name="sheet_viewer_encoding">문자 인코딩</string>
+    <string name="sheet_viewer_encoding_auto">자동</string>
+    <string name="sheet_viewer_open_as_text">텍스트로 열기</string>
+    <string name="sheet_viewer_old">구형 엑셀 파일(.xls)이거나 암호가 걸린 파일이라 여기서 볼 수 없습니다. 메뉴의 “다른 앱으로 열기”를 사용하세요.</string>
+    <string name="sheet_viewer_big">표가 너무 커서 여기서 볼 수 없습니다.</string>
+    <string name="sheet_viewer_damaged">파일을 읽지 못했습니다. 손상되었거나 지원하지 않는 형식입니다.</string>
+    <string name="sheet_viewer_graph">그래프 보기</string>
+</resources>

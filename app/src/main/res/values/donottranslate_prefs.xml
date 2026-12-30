@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
+  ~ All Rights Reserved.
+  -->
+
+<resources>
+
+    <string name="pref_default_value_empty" />
+
+    <string name="pref_key_storages">key_storages</string>
+    <string name="pref_key_file_list_default_directory">key_file_list_default_directory</string>
+    <string name="pref_key_file_list_persistent_drawer_open">key_file_list_persistent_drawer_open</string>
+    <bool name="pref_default_value_file_list_persistent_drawer_open">true</bool>
+    <string name="pref_key_file_list_show_hidden_files">key_file_list_show_hidden_files</string>
+    <bool name="pref_default_value_file_list_show_hidden_files">false</bool>
+    <string name="pref_key_file_list_view_type">key_file_list_view_type</string>
+    <string name="pref_default_value_file_list_view_type">0</string>
+    <string name="pref_key_file_list_sort_options">key_file_list_sort_options</string>
+    <string name="pref_key_create_archive_type">key_create_archive_type</string>
+
+    <string name="pref_key_ftp_server_state">key_ftp_server_state</string>
+    <bool name="pref_visible_ftp_server_add_tile">false</bool>
+    <string name="pref_key_ftp_server_anonymous_login">key_ftp_server_anonymous_login</string>
+    <bool name="pref_default_value_ftp_server_anonymous_login">true</bool>
+    <string name="pref_key_ftp_server_username">key_ftp_server_username</string>
+    <string name="pref_default_value_ftp_server_username">admin</string>
+    <string name="pref_key_ftp_server_password">key_ftp_server_password</string>
+    <string name="pref_key_ftp_server_port">key_ftp_server_port</string>
+    <integer name="pref_default_value_ftp_server_port">2121</integer>
+    <string name="pref_key_ftp_server_home_directory">key_ftp_server_home_directory</string>
+    <string name="pref_key_ftp_server_writable">key_ftp_server_writable</string>
+    <bool name="pref_default_value_ftp_server_writable">true</bool>
+
+    <string name="pref_key_locale">key_locale</string>
+    <string name="pref_key_theme_color">key_theme_color</string>
+    <string name="pref_default_value_theme_color">0</string>
+    <string name="pref_key_material_design_3">key_material_design_3</string>
+    <bool name="pref_default_value_material_design_3">false</bool>
+    <string name="pref_key_night_mode">key_night_mode</string>
+    <string name="pref_default_value_night_mode">0</string>
+    <string-array name="pref_entry_values_night_mode">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string name="pref_key_black_night_mode">key_black_night_mode</string>
+    <bool name="pref_default_value_black_night_mode">false</bool>
+    <string name="pref_key_full_reset">key_full_reset</string>
+    <string name="pref_key_reset_settings">key_reset_settings</string>
+    <string name="pref_key_background_image">key_background_image</string>
+    <string name="pref_key_remove_background_image">key_remove_background_image</string>
+    <string name="pref_key_background_image_version">key_background_image_version</string>
+    <string name="pref_default_value_background_image_version">0</string>
+
+    <string name="pref_key_file_list_spacing">key_file_list_spacing</string>
+    <string name="pref_default_value_file_list_spacing">1</string>
+    <string-array name="pref_entry_values_file_list_spacing">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="pref_key_file_list_extension_column">key_file_list_extension_column</string>
+    <bool name="pref_default_value_file_list_extension_column">false</bool>
+    <string name="pref_key_file_list_filter_bar">key_file_list_filter_bar</string>
+    <string name="pref_key_file_list_text_size">key_file_list_text_size</string>
+    <string name="pref_default_value_file_list_text_size">100</string>
+    <string-array name="pref_entry_values_file_list_text_size" translatable="false">
+        <item>85</item>
+        <item>100</item>
+        <item>115</item>
+        <item>130</item>
+    </string-array>
+    <string name="pref_key_ui_scale">key_ui_scale</string>
+    <string name="pref_default_value_ui_scale">auto</string>
+    <string-array name="pref_entry_values_ui_scale" translatable="false">
+        <item>auto</item>
+        <item>100</item>
+        <item>115</item>
+        <item>130</item>
+        <item>150</item>
+        <item>175</item>
+    </string-array>
+    <string name="pref_key_file_list_quick_bar">key_file_list_quick_bar</string>
+    <bool name="pref_default_value_file_list_quick_bar">false</bool>
+    <bool name="pref_default_value_file_list_filter_bar">true</bool>
+    <string name="pref_key_file_list_directory_size">key_file_list_directory_size</string>
+    <bool name="pref_default_value_file_list_directory_size">true</bool>
+    <string name="pref_key_file_list_ignore_nomedia">key_file_list_ignore_nomedia</string>
+    <bool name="pref_default_value_file_list_ignore_nomedia">true</bool>
+    <string name="pref_key_trash_enabled">key_trash_enabled</string>
+    <bool name="pref_default_value_trash_enabled">true</bool>
+    <string name="pref_key_trash_retention">key_trash_retention</string>
+    <string name="pref_default_value_trash_retention">0</string>
+    <string-array name="pref_entry_values_trash_retention">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="pref_key_open_trash">key_open_trash</string>
+    <string name="pref_key_ftp_trusted_certificates">key_ftp_trusted_certificates</string>
+    <string name="pref_key_backup_settings">key_backup_settings</string>
+    <string name="pref_key_restore_settings">key_restore_settings</string>
+    <string name="pref_key_tabs_restore">key_tabs_restore</string>
+    <bool name="pref_default_value_tabs_restore">true</bool>
+    <string name="pref_key_file_name_lines">key_file_name_lines</string>
+    <string name="pref_default_value_file_name_lines">4</string>
+    <string-array name="pref_entry_values_file_name_lines">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string name="pref_key_app_font">key_app_font</string>
+    <string name="pref_key_tabs_max">key_tabs_max</string>
+    <string name="pref_default_value_tabs_max">4</string>
+    <string-array name="pref_entry_values_tabs_max">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+        <item>16</item>
+        <item>17</item>
+        <item>18</item>
+        <item>19</item>
+        <item>20</item>
+    </string-array>
+
+    <string name="pref_key_image_open_in_app">key_image_open_in_app</string>
+    <bool name="pref_default_value_image_open_in_app">true</bool>
+
+    <string name="pref_key_pdf_open_in_app">key_pdf_open_in_app</string>
+    <bool name="pref_default_value_pdf_open_in_app">true</bool>
+    <string name="pref_key_video_open_in_app">key_video_open_in_app</string>
+    <bool name="pref_default_value_video_open_in_app">true</bool>
+    <string name="pref_key_video_auto_next">key_video_auto_next</string>
+    <bool name="pref_default_value_video_auto_next">true</bool>
+    <string name="pref_key_transfer_keep_screen_on">key_transfer_keep_screen_on</string>
+    <bool name="pref_default_value_transfer_keep_screen_on">true</bool>
+    <string name="pref_key_nav_remote_collapsed">key_nav_remote_collapsed</string>
+    <bool name="pref_default_value_nav_remote_collapsed">false</bool>
+    <string name="pref_key_ftp_upload_check">key_ftp_upload_check</string>
+    <bool name="pref_default_value_ftp_upload_check">true</bool>
+    <string name="pref_key_file_list_animation">key_file_list_animation</string>
+    <bool name="pref_default_value_file_list_animation">true</bool>
+    <string name="pref_key_file_name_ellipsize">key_file_name_ellipsize</string>
+    <string name="pref_default_value_file_name_ellipsize">1</string>
+    <string-array name="pref_entry_values_file_name_ellipsize">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="pref_key_standard_directory_settings">key_standard_directories</string>
+    <string name="pref_key_bookmark_directories">key_bookmark_directories</string>
+    <string name="pref_key_root_strategy">key_root_strategy</string>
+    <string name="pref_default_value_root_strategy">1</string>
+    <string-array name="pref_entry_values_root_strategy">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="pref_key_archive_file_name_encoding">key_archive_file_name_encoding</string>
+    <string name="pref_default_value_archive_file_name_encoding">UTF-8</string>
+    <string name="pref_key_open_apk_default_action">key_open_apk_default_action</string>
+    <string name="pref_default_value_open_apk_default_action">2</string>
+    <string-array name="pref_entry_values_open_apk_default_action">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="pref_key_show_pdf_thumbnail_pre_28">key_show_pdf_thumbnail_pre_28</string>
+    <bool name="pref_default_value_show_pdf_thumbnail_pre_28">false</bool>
+    <bool name="pref_visible_show_pdf_thumbnail_pre_28">true</bool>
+    <string name="pref_key_read_remote_files_for_thumbnail">key_read_remote_files_for_thumbnail</string>
+    <bool name="pref_default_value_read_remote_files_for_thumbnail">true</bool>
+</resources>

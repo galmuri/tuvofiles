@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_file_list_text_size_title">List text size</string>
+    <string-array name="pref_entries_file_list_text_size">
+        <item>Small</item>
+        <item>Normal</item>
+        <item>Large</item>
+        <item>Largest</item>
+    </string-array>
+    <string name="settings_ui_scale_title">Screen size</string>
+    <string-array name="pref_entries_ui_scale">
+        <item>Automatic (larger on tablets)</item>
+        <item>100%</item>
+        <item>115%</item>
+        <item>130%</item>
+        <item>150%</item>
+        <item>175%</item>
+    </string-array>
+    <string name="storage_edit_ftp_server_certificate_title">Untrusted server certificate</string>
+    <string name="storage_edit_ftp_server_certificate_trust">Trust and connect</string>
+    <string name="storage_edit_ftp_server_certificate_message_format">%1$s:%2$d\n\nThis server\'s certificate is not signed by a trusted authority (for example it is self-signed).\n\nSubject: %3$s\nSHA-256 fingerprint:\n%4$s\n\nTrust this certificate and connect?</string>
+    <string name="storage_edit_ftp_server_certificate_changed_message_format">%1$s:%2$d\n\nWARNING: the certificate of this server is different from the one you accepted before. Someone may be intercepting the connection, or the server certificate was replaced.\n\nSubject: %3$s\nSHA-256 fingerprint:\n%4$s\n\nTrust the new certificate and connect?</string>
+    <string name="settings_ftp_trusted_certificates_title">Trusted FTP certificates</string>
+    <string name="settings_ftp_trusted_certificates_summary">Servers whose certificate you accepted; pick the ones to forget</string>
+    <string name="settings_ftp_trusted_certificates_empty">No accepted certificates</string>
+    <string name="settings_ftp_trusted_certificates_forget">Forget</string>
+    <string name="storage_add_storage_ftpes_server">FTPES server (TLS)</string>
+    <string name="split_apk_install_title">Install split APKs</string>
+    <string name="split_apk_install_started_format">Installing %1$d APK files…</string>
+    <string name="split_apk_install_done">Installed</string>
+    <string name="split_apk_install_failed_format">Install failed: %1$s</string>
+    <string name="split_apk_install_none">This folder has no base.apk</string>
+</resources>

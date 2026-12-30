@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_file_list_text_size_title">목록 글자 크기</string>
+    <string-array name="pref_entries_file_list_text_size">
+        <item>작게</item>
+        <item>보통</item>
+        <item>크게</item>
+        <item>아주 크게</item>
+    </string-array>
+    <string name="settings_ui_scale_title">화면 크기(글자·아이콘)</string>
+    <string-array name="pref_entries_ui_scale">
+        <item>자동 (큰 화면은 크게)</item>
+        <item>100%</item>
+        <item>115%</item>
+        <item>130%</item>
+        <item>150%</item>
+        <item>175%</item>
+    </string-array>
+    <string name="storage_edit_ftp_server_certificate_title">서버 인증서를 신뢰할 수 없음</string>
+    <string name="storage_edit_ftp_server_certificate_trust">신뢰하고 연결</string>
+    <string name="storage_edit_ftp_server_certificate_message_format">%1$s:%2$d\n\n이 서버의 인증서는 공인 기관이 서명한 것이 아닙니다 (예: 자체 서명).\n\n주체: %3$s\nSHA-256 지문:\n%4$s\n\n이 인증서를 신뢰하고 연결할까요?</string>
+    <string name="storage_edit_ftp_server_certificate_changed_message_format">%1$s:%2$d\n\n경고: 이 서버의 인증서가 이전에 허용한 것과 다릅니다. 누군가 연결을 가로채고 있거나 서버 인증서가 교체되었을 수 있습니다.\n\n주체: %3$s\nSHA-256 지문:\n%4$s\n\n새 인증서를 신뢰하고 연결할까요?</string>
+    <string name="settings_ftp_trusted_certificates_title">신뢰한 FTP 인증서</string>
+    <string name="settings_ftp_trusted_certificates_summary">허용한 서버 인증서 목록 — 지울 항목을 고릅니다</string>
+    <string name="settings_ftp_trusted_certificates_empty">허용한 인증서가 없습니다</string>
+    <string name="settings_ftp_trusted_certificates_forget">지우기</string>
+    <string name="storage_add_storage_ftpes_server">FTPES 서버 (TLS 암호화)</string>
+    <string name="split_apk_install_title">분할 APK 설치</string>
+    <string name="split_apk_install_started_format">APK %1$d개를 설치합니다…</string>
+    <string name="split_apk_install_done">설치 완료</string>
+    <string name="split_apk_install_failed_format">설치 실패: %1$s</string>
+    <string name="split_apk_install_none">이 폴더에는 base.apk가 없습니다</string>
+</resources>

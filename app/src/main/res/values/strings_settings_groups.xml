@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_group_theme">Theme and background</string>
+    <string name="settings_group_font">Fonts and sizes</string>
+    <string name="settings_group_file_list">File list</string>
+    <string name="settings_group_tabs_storage">Tabs and storage</string>
+    <string name="settings_group_remote">Remote storage</string>
+    <string name="settings_group_open_transfer">Opening and transfer</string>
+    <string name="settings_app_font_title">App font</string>
+    <string name="settings_app_font_summary">Font for the app screens. Viewers keep their own font choice.</string>
+    <string name="settings_app_font_summary_format">%1$s</string>
+    <string name="settings_app_font_restart">Close and reopen the app to return to the normal font.</string>
+</resources>

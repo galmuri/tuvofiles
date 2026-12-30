@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- The items of the view menu, as a popup of the quick bar. Same ids as file_list.xml. -->
+
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+        <group
+            android:id="@+id/group_view"
+            android:checkableBehavior="single">
+            <item
+                android:id="@+id/action_view_grid"
+                android:title="@string/file_list_action_view_grid" />
+            <item
+                android:id="@+id/action_view_grid_medium"
+                android:title="@string/file_list_action_view_grid_medium" />
+            <item
+                android:id="@+id/action_view_grid_small"
+                android:title="@string/file_list_action_view_grid_small" />
+            <item
+                android:id="@+id/action_view_list_large"
+                android:title="@string/file_list_action_view_list_large" />
+            <item
+                android:id="@+id/action_view_list"
+                android:title="@string/file_list_action_view_list" />
+            <item
+                android:id="@+id/action_view_list_small"
+                android:title="@string/file_list_action_view_list_small" />
+        </group>
+        <group
+            android:id="@+id/group_spacing"
+            android:checkableBehavior="single">
+            <item
+                android:id="@+id/action_spacing_wide"
+                android:title="@string/file_list_action_spacing_wide" />
+            <item
+                android:id="@+id/action_spacing_medium"
+                android:title="@string/file_list_action_spacing_medium" />
+            <item
+                android:id="@+id/action_spacing_narrow"
+                android:title="@string/file_list_action_spacing_narrow" />
+        </group>
+        <item
+            android:id="@+id/action_filter_bar"
+            android:checkable="true"
+            android:title="@string/file_list_action_filter_bar" />
+        <item
+            android:id="@+id/action_extension_column"
+            android:checkable="true"
+            android:title="@string/file_list_action_extension_column" />
+    </menu>

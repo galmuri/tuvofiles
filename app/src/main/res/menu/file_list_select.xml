@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
+  ~ All Rights Reserved.
+  -->
+
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="AlwaysShowAction">
+
+    <item
+        android:id="@+id/action_cut"
+        android:alphabeticShortcut="x"
+        android:icon="@drawable/cut_icon_control_normal_24dp"
+        android:orderInCategory="100"
+        android:title="@string/cut"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_copy"
+        android:alphabeticShortcut="c"
+        android:icon="@drawable/copy_icon_control_normal_24dp"
+        android:orderInCategory="100"
+        android:title="@string/copy"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_open_in_new_tab"
+        android:icon="@drawable/open_in_new_tab_icon_control_normal_24dp"
+        android:orderInCategory="100"
+        android:title="@string/menu_open_in_new_tab"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_rename"
+        android:icon="@drawable/rename_icon_control_normal_24dp"
+        android:orderInCategory="100"
+        android:title="@string/file_list_select_action_rename"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_batch_rename"
+        android:icon="@drawable/rename_icon_control_normal_24dp"
+        android:orderInCategory="100"
+        android:title="@string/file_list_select_action_rename"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_delete"
+        android:icon="@drawable/delete_icon_control_normal_24dp"
+        android:orderInCategory="100"
+        android:title="@string/delete"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_secure_delete"
+        android:icon="@drawable/secure_delete_icon_control_normal_24dp"
+        android:orderInCategory="100"
+        android:title="@string/secure_delete_menu"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_extract"
+        android:icon="@drawable/extract_icon_control_normal_24dp"
+        android:orderInCategory="100"
+        android:title="@string/file_list_select_action_extract"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_archive"
+        android:icon="@drawable/archive_icon_control_normal_24dp"
+        android:orderInCategory="100"
+        android:title="@string/file_list_select_action_archive"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_share"
+        android:icon="@drawable/share_icon_control_normal_24dp"
+        android:orderInCategory="100"
+        android:title="@string/share"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_remove_metadata"
+        android:icon="@drawable/location_off_icon_control_normal_24dp"
+        android:orderInCategory="100"
+        android:title="@string/batch_remove_action"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_select_all"
+        android:alphabeticShortcut="a"
+        android:orderInCategory="100"
+        android:title="@string/select_all"
+        app:showAsAction="never" />
+</menu>

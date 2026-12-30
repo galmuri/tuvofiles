@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_locked_error">This server is read-only. Unlock it with the bar under the path first.</string>
+    <string name="remote_bar_locked">Read-only · Tap to unlock</string>
+    <string name="remote_bar_unlocked">Changes allowed · Tap to lock</string>
+    <string name="remote_bar_unprotected">Protection off · Delete with care</string>
+    <string name="remote_protection_settings">Protection of this server</string>
+    <string name="remote_protection_on_message">This server is read-only until it is unlocked, and locks again when the screen goes off or the app is closed.\n\nWithout protection it can always be changed. Deleting still asks for confirmation.</string>
+    <string name="remote_protection_off_message">Protection is off. This server can be changed at any time.</string>
+    <string name="remote_protection_turn_off">Turn protection off</string>
+    <string name="remote_protection_turn_on">Turn protection on</string>
+    <string name="remote_unlock_title">Unlock remote server</string>
+    <string name="remote_unlock_use_screen_lock">Use screen lock</string>
+    <string name="remote_unlock_no_screen_lock_format">%1$s\n\nThe phone has no screen lock, so only this confirmation is asked.</string>
+    <string name="remote_unlock_confirm">Unlock</string>
+    <string name="remote_delete_title">Delete from remote server</string>
+    <string name="remote_delete_server_format">Server: %1$s</string>
+    <string name="remote_delete_warning">Files deleted from a server cannot be recovered.</string>
+    <string name="remote_delete_acknowledge">I understand it cannot be recovered</string>
+    <string name="remote_delete_button">Delete</string>
+    <string name="remote_read_locked_error">This server asks you to prove who you are before it is opened.</string>
+    <string name="remote_read_unlock_button">Verify</string>
+    <string name="remote_read_protection_turn_off">Open without verifying</string>
+    <string name="remote_read_protection_turn_on">Verify when opening</string>
+    <string name="remote_disconnect">Disconnect</string>
+</resources>

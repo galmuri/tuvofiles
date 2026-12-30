@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <string name="tools_search_title">Search in files</string>
+    <string name="tools_rename_title">Batch rename</string>
+    <string name="tools_ignore_case">Ignore case</string>
+    <string name="tools_rename_template">New name</string>
+    <string name="tools_rename_start">Start</string>
+    <string name="tools_rename_token_name">Name</string>
+    <string name="tools_rename_token_number">Number</string>
+    <string name="tools_rename_token_date">Date</string>
+    <string name="tools_rename_token_time">Time</string>
+    <string name="tools_rename_find">Find</string>
+    <string name="tools_rename_replace">Replace with</string>
+    <string name="tools_rename_unchanged">unchanged</string>
+    <string name="tools_rename_empty">empty name</string>
+    <string name="tools_rename_invalid">characters not allowed</string>
+    <string name="tools_rename_duplicate">same new name twice</string>
+    <string name="tools_rename_exists">already exists</string>
+    <string name="tools_rename_button_format">Rename (%1$d)</string>
+    <string name="tools_rename_confirm_format">Rename %1$d items?</string>
+    <string name="tools_rename_done_format">Renamed %1$d items</string>
+    <string name="tools_rename_failed_format">Renaming stopped. Check the names in the folder.\n\n%1$s</string>
+    <string name="tools_search_query">Text to find</string>
+    <string name="tools_search_names">File names, e.g. *.c; *.h; *.log (empty: all)</string>
+    <string name="tools_search_regex">Regex</string>
+    <string name="tools_search_start">Search</string>
+    <string name="tools_search_stop">Stop</string>
+    <string name="tools_search_searching">Searching…</string>
+    <string name="tools_search_searching_format">Searching… %1$d found, %2$d files (%3$d skipped)</string>
+    <string name="tools_search_done_format">%1$d found in %2$d files (%3$d skipped)</string>
+    <string name="tools_search_limited_format">Stopped at %1$d results, %2$d files (%3$d skipped)</string>
+    <string name="tools_search_none">Nothing found</string>
+    <string name="file_list_search_hint">Name, or pattern like *.pdf</string>
+    <string name="file_list_search_subfolders">Include subfolders</string>
+</resources>

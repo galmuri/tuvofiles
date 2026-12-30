@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+
+    <!-- Screens slide in and out the way they do on an iPhone. -->
+    <style name="IosActivityAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/ios_push_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/ios_push_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/ios_pop_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/ios_pop_exit</item>
+    </style>
+
+    <style name="IosDialogAnimation" parent="">
+        <item name="android:windowEnterAnimation">@anim/ios_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/ios_dialog_exit</item>
+    </style>
+
+    <style name="IosPopupAnimation" parent="">
+        <item name="android:windowEnterAnimation">@anim/ios_popup_enter</item>
+        <item name="android:windowExitAnimation">@anim/ios_popup_exit</item>
+    </style>
+
+    <style name="ThemeOverlay.MaterialFiles.IosAlertDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="android:windowAnimationStyle">@style/IosDialogAnimation</item>
+    </style>
+
+    <style name="ThemeOverlay.MaterialFiles.Material3.IosAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:windowAnimationStyle">@style/IosDialogAnimation</item>
+    </style>
+
+    <style name="Widget.MaterialFiles.IosPopupMenu" parent="Widget.MaterialComponents.PopupMenu">
+        <item name="android:popupAnimationStyle">@style/IosPopupAnimation</item>
+    </style>
+
+    <style name="Widget.MaterialFiles.IosPopupMenu.Overflow" parent="Widget.MaterialComponents.PopupMenu.Overflow">
+        <item name="android:popupAnimationStyle">@style/IosPopupAnimation</item>
+    </style>
+
+    <style name="Widget.MaterialFiles.Material3.IosPopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupAnimationStyle">@style/IosPopupAnimation</item>
+    </style>
+
+    <style name="Widget.MaterialFiles.Material3.IosPopupMenu.Overflow" parent="Widget.Material3.PopupMenu.Overflow">
+        <item name="android:popupAnimationStyle">@style/IosPopupAnimation</item>
+    </style>
+</resources>

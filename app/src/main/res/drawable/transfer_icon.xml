@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- The folder of the app icon with an arrow into it. -->
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <path
+        android:fillColor="#B7801F"
+        android:pathData="M3.5 5.5C3.5 4.7 4.2 4 5 4h4.6c.4 0 .8.2 1.1.4L12.5 6H19c.8 0 1.5.7 1.5 1.5V9H3.5z" />
+    <path
+        android:fillColor="#E3AA42"
+        android:pathData="M2.8 9.2C2.8 8.5 3.3 8 4 8h16c.7 0 1.2.5 1.2 1.2v9.3c0 .8-.7 1.5-1.5 1.5H4.3c-.8 0-1.5-.7-1.5-1.5z" />
+    <path
+        android:fillColor="#FFF3DC"
+        android:pathData="M7 12.9h5.2v-2.4L17 14l-4.8 3.5v-2.4H7z" />
+</vector>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="broken_title">깨진 이미지 찾기</string>
+    <string name="broken_delete">삭제</string>
+    <string name="broken_select_all">모두 선택</string>
+    <string name="broken_choose_folder">폴더 선택</string>
+    <string name="broken_deep">정밀 검사 (느림)</string>
+    <string name="broken_rescan">다시 검사</string>
+    <string name="broken_listing_format">사진 찾는 중… %1$d장</string>
+    <string name="broken_checking_format">검사 중… %1$d / %2$d · 깨진 파일 %3$d개</string>
+    <string name="broken_result_format">%1$s · 사진 %2$d장 검사 · 깨진 파일 %3$d개</string>
+    <string name="broken_none">깨진 이미지가 없습니다.</string>
+    <string name="broken_no_access">저장 공간을 읽을 수 없습니다. 앱 설정에서 모든 파일 접근을 허용해 주세요.</string>
+    <string name="broken_reason_empty">빈 파일 (0바이트)</string>
+    <string name="broken_reason_not_image">이미지가 아님</string>
+    <string name="broken_reason_incomplete">중간에 잘림</string>
+    <string name="broken_reason_unreadable">열리지 않음</string>
+    <string name="broken_show_folder">폴더에서 보기</string>
+    <string name="broken_only_phone">휴대폰 안의 폴더만 검사할 수 있습니다.</string>
+    <string name="broken_selected_format">%1$d개 선택</string>
+    <string name="broken_delete_one_format">“%1$s” 파일을 휴지통으로 옮길까요? 휴지통에서 되돌릴 수 있습니다.</string>
+    <string name="broken_delete_many_format">파일 %1$d개를 휴지통으로 옮길까요? 휴지통에서 되돌릴 수 있습니다.</string>
+    <string name="broken_to_trash">휴지통으로</string>
+    <string name="broken_delete_forever">완전 삭제</string>
+    <string name="broken_forever_message_format">파일 %1$d개를 완전히 삭제할까요? 되돌릴 수 없습니다.</string>
+</resources>

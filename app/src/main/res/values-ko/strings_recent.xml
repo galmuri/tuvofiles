@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recent_title">최근 파일</string>
+    <string name="recent_period">기간</string>
+    <string name="recent_refresh">다시 찾기</string>
+    <string name="recent_all">전체</string>
+    <string name="recent_photo">사진</string>
+    <string name="recent_media">영상·음악</string>
+    <string name="recent_document">문서</string>
+    <string name="recent_development">개발</string>
+    <string name="recent_archive">압축</string>
+    <string name="recent_apk">APK</string>
+    <string name="recent_days_1">최근 24시간</string>
+    <string name="recent_days_3">최근 3일</string>
+    <string name="recent_days_7">최근 7일</string>
+    <string name="recent_days_14">최근 14일</string>
+    <string name="recent_days_30">최근 30일</string>
+    <string name="recent_info_format">%1$s · %2$d개</string>
+    <string name="recent_info_capped_format">%1$s · 최신 %2$d개만</string>
+    <string name="recent_scanning_format">찾는 중… 폴더 %1$d개</string>
+    <string name="recent_empty">이 기간에 바뀐 파일이 없습니다.</string>
+    <string name="recent_no_access">저장 공간을 읽을 수 없습니다. 앱 설정에서 모든 파일 접근을 허용해 주세요.</string>
+    <string name="recent_open">열기</string>
+    <string name="recent_show_folder">폴더에서 보기</string>
+    <string name="recent_share">공유</string>
+    <string name="recent_gone">파일이 없어졌습니다.</string>
+    <string name="recent_delete">삭제</string>
+    <string name="recent_select">여러 개 선택</string>
+    <string name="recent_select_all">모두 선택</string>
+    <string name="recent_selected_format">%1$d개 선택</string>
+    <string name="recent_delete_one_format">“%1$s” 파일을 휴지통으로 옮길까요? 휴지통에서 되돌릴 수 있습니다.</string>
+    <string name="recent_delete_many_format">파일 %1$d개를 휴지통으로 옮길까요? 휴지통에서 되돌릴 수 있습니다.</string>
+    <string name="recent_to_trash">휴지통으로</string>
+    <string name="recent_delete_forever">완전 삭제</string>
+    <string name="recent_forever_message_format">파일 %1$d개를 완전히 삭제할까요? 되돌릴 수 없습니다.</string>
+    <string name="recent_deleted_format">%1$d개를 완전히 삭제했습니다</string>
+</resources>

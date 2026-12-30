@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transfer_title">Transfer progress</string>
+    <string name="transfer_hide">Hide</string>
+    <string name="transfer_cancel">Cancel transfer</string>
+    <string name="transfer_percent_format">%1$d%%</string>
+    <string name="transfer_file_format">File %1$d of %2$d: %3$s</string>
+    <string name="transfer_sizes_format">%1$s of %2$s</string>
+    <string name="transfer_speed_format">Speed %1$s/s</string>
+    <string name="transfer_speed_unknown">Speed …</string>
+    <string name="transfer_remaining_seconds_format">About %1$d s left</string>
+    <string name="transfer_remaining_minutes_format">About %1$d min %2$d s left</string>
+    <string name="transfer_remaining_hours_format">About %1$d h %2$d min left</string>
+    <string name="transfer_remaining_unknown">Time left …</string>
+    <string name="transfer_elapsed_format">Elapsed %1$s</string>
+    <string name="transfer_bar_format">%1$d%% · %2$s · %3$s</string>
+    <string name="transfer_bar_more_format">%1$s (+%2$d)</string>
+    <string name="transfer_keep_screen_on">Keep the screen on during transfers</string>
+    <string name="settings_transfer_keep_screen_on_summary">The screen doesn\'t turn off by itself while this app is shown and files are being transferred</string>
+    <string name="delete_progress_title">Deleting</string>
+    <string name="delete_progress_preparing">Preparing to delete</string>
+    <string name="delete_progress_cancel">Stop deleting</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="epub_viewer_title">EPUB reader</string>
+    <string name="epub_viewer_toc">Contents</string>
+    <string name="epub_viewer_gap_more">Wider line spacing</string>
+    <string name="epub_viewer_gap_less">Narrower line spacing</string>
+    <string name="epub_viewer_damaged">This file can\'t be read as an EPUB book (DRM-protected books can\'t be opened).</string>
+    <string name="viewer_font_title">Font</string>
+    <string name="viewer_font_default">System font</string>
+    <string name="viewer_font_add">Add a font file…</string>
+    <string name="viewer_font_delete">Delete a font…</string>
+    <string name="viewer_font_invalid">That file is not a usable font. Use a .ttf or .otf file.</string>
+</resources>

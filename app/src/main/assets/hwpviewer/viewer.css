@@ -1,0 +1,54 @@
+html, body { margin: 0; padding: 0; background: #6b655d; }
+body.night { background: #1c1a18; }
+
+.page {
+  position: relative;
+  width: 100%;
+  margin-bottom: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* The picture of a page and what is marked on it, which are wider than the page that is shown
+   when the empty margins are cut off. */
+.sheet { position: absolute; top: 0; height: 100%; }
+.sheet img { display: block; width: 100%; height: 100%; }
+body.night .sheet img { filter: invert(0.88) hue-rotate(180deg); }
+
+.match { position: absolute; background: rgba(255, 213, 0, 0.35); pointer-events: none; }
+.match.current { background: rgba(255, 120, 0, 0.45); outline: 2px solid #c25400; }
+
+/* What is printed, see viewer.js. */
+#print { display: none; }
+
+@page { margin: 0; }
+
+@media print {
+  html, body, body.night { background: #fff; }
+  #pages, .typing { display: none; }
+  #print { display: block; }
+  .printPage { height: 100vh; overflow: hidden; break-inside: avoid; break-after: page; }
+  .printPage:last-child { break-after: auto; }
+  .printPage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+}
+
+/* The cursor while typing, and the hidden box that the keyboard writes into. */
+.cursor { position: absolute; width: 3px; margin-left: -1px; background: #0a63c9;
+  pointer-events: none; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.typing { position: absolute; width: 2px; height: 1.2em; margin: 0; padding: 0; border: 0;
+  outline: 0; resize: none; overflow: hidden; opacity: 0; font-size: 16px; pointer-events: none; }
+
+.stamp { position: absolute; z-index: 1; background-size: 100% 100%; outline: 2px dashed #0a63c9;
+  outline-offset: 3px; touch-action: none; }
+/* A finger is broader than a small seal. */
+.stamp::after { content: ''; position: absolute; inset: -16px; }
+body.night .stamp { filter: invert(0.88) hue-rotate(180deg); }
+
+.failed { position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; padding: 16px; color: #555; font: 16px sans-serif; }
+
+/* The file manager background shows through behind the pages. */
+@media screen {
+  html.wood, html.wood body, html.wood body.night, html.wood:has(body.night) { background: transparent !important; }
+}

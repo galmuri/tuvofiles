@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_viewer_title">마크다운 보기</string>
+    <string name="md_viewer_big">파일이 너무 커서 여기서 볼 수 없습니다.</string>
+</resources>

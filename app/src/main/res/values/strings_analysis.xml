@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="analysis_title">Storage analysis</string>
+    <string name="analysis_show_biggest">Show biggest files</string>
+    <string name="analysis_show_folders">Show by folder</string>
+    <string name="analysis_up">Up one folder</string>
+    <string name="analysis_refresh">Measure again</string>
+    <string name="analysis_scanning_format">Measuring… %1$d files, %2$s</string>
+    <string name="analysis_storage_format">%1$s used of %2$s, %3$s free</string>
+    <string name="analysis_folder_format">%1$s · %2$d files</string>
+    <string name="analysis_biggest_format">%1$d biggest files</string>
+    <string name="analysis_rest_format">%1$d smaller files</string>
+    <string name="analysis_unreadable">Can\'t be read</string>
+    <string name="analysis_no_access">The files of the phone can\'t be read. Allow access to all files in the settings of the app.</string>
+    <string name="analysis_empty">Nothing here.</string>
+    <string name="analysis_show_folder">Show in folder</string>
+    <string name="analysis_open">Open</string>
+</resources>

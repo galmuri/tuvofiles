@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="resume_continuing_format">Continuing %1$s: %2$s already there</string>
+    <string name="resume_incomplete_format">The transfer was cut off (%1$d of %2$d bytes). Copy again to go on from there.</string>
+    <string name="upload_size_differs_format">The uploaded file has another size (server %1$d / source %2$d bytes). The old file is unchanged</string>
+    <string name="upload_hash_differs_format">The uploaded file differs (%1$s server %2$s / source %3$s). The old file is unchanged</string>
+    <string name="upload_verified_hash_format">Server file checked: size and %1$s match</string>
+    <string name="upload_verified_size">Server file checked: size matches (the server can\'t check contents)</string>
+    <string name="ftp_upload_check_title">Check files after FTP upload</string>
+    <string name="ftp_upload_check_summary">Sends a file under a temporary name and checks size and contents before it takes the real name. Turn off to send it straight to the real name, as other FTP apps do.</string>
+</resources>

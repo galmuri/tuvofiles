@@ -1,0 +1,57 @@
+/*
+ * Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
+ * All Rights Reserved.
+ */
+
+package me.zhanghai.android.files.navigation
+
+import android.content.Context
+import android.content.Intent
+import android.graphics.drawable.Drawable
+import androidx.annotation.DrawableRes
+import java8.nio.file.Path
+import me.zhanghai.android.files.compat.getDrawableCompat
+
+abstract class NavigationItem {
+    abstract val id: Long
+
+    open val style: Style
+        get() = Style.NORMAL
+
+    /** Shown a little to the right, to show that it belongs to the item above. */
+    open val isIndented: Boolean
+        get() = false
+
+    /** Drawn on a slightly different background, together with the items around it. */
+    open val isGrouped: Boolean
+        get() = false
+
+    fun getIcon(context: Context): Drawable = context.getDrawableCompat(iconRes!!)
+
+    @get:DrawableRes
+    protected abstract val iconRes: Int?
+
+    abstract fun getTitle(context: Context): String
+
+    open fun getSubtitle(context: Context): String? = null
+
+    open fun isChecked(listener: Listener): Boolean = false
+
+    abstract fun onClick(listener: Listener)
+
+    open fun onLongClick(listener: Listener): Boolean = false
+
+    enum class Style {
+        NORMAL,
+        BOOKMARK_HEADER,
+        BOOKMARK
+    }
+
+    interface Listener {
+        val currentPath: Path
+        fun navigateTo(path: Path)
+        fun navigateToRoot(path: Path)
+        fun launchIntent(intent: Intent)
+        fun closeNavigationDrawer()
+    }
+}

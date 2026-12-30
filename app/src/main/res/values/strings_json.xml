@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_viewer_title">JSON viewer</string>
+    <string name="json_viewer_big">This file is larger than 8 MB. Open it as text instead.</string>
+    <string name="json_copied">Copied</string>
+    <string name="json_saved">Saved</string>
+    <string name="json_expand">Expand all</string>
+    <string name="json_collapse">Collapse all</string>
+    <string name="json_mode_edit">Edit</string>
+    <string name="json_mode_tree">Tree view</string>
+    <string name="json_discard_title">Leave without saving?</string>
+    <string name="json_discard_message">The changes you made will be lost.</string>
+    <string name="json_discard">Leave</string>
+</resources>

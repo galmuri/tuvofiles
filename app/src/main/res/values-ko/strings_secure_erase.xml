@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="secure_delete_menu">완전 삭제</string>
+    <string name="secure_delete_title">완전 삭제할까요?</string>
+    <string name="secure_delete_message">%1$d개 항목을 난수 데이터로 덮어쓴 뒤 휴지통 없이 삭제합니다. 되돌릴 수 없습니다.</string>
+    <string name="secure_delete_confirm">완전 삭제</string>
+    <string name="secure_delete_local_only">이 기기에 있는 파일만 완전 삭제할 수 있습니다.</string>
+    <string name="secure_delete_started">지우는 중…</string>
+    <string name="secure_delete_done">파일 %1$d개를 완전 삭제했습니다</string>
+    <string name="secure_delete_done_failed">파일 %1$d개를 지웠고 %2$d개는 지우지 못했습니다</string>
+    <string name="wipe_menu">빈 공간 청소</string>
+    <string name="wipe_title">빈 공간을 청소할까요?</string>
+    <string name="wipe_message">내부 저장소의 빈 공간을 난수 데이터로 채웠다가 다시 지워서, 삭제된 파일이 남긴 흔적을 덮어씁니다. 오래 걸릴 수 있고 작업 중에는 빈 공간이 줄어 다른 앱이 저장에 실패할 수 있습니다. 앱을 켜 둔 채로 기다리세요(화면은 꺼지지 않음).</string>
+    <string name="wipe_start">시작</string>
+    <string name="wipe_running">청소 중… %1$d%% (%2$s)</string>
+    <string name="wipe_stop">중지</string>
+    <string name="wipe_done">빈 공간 청소를 마쳤습니다 (%1$s 기록)</string>
+    <string name="erase_preparing">준비 중…</string>
+    <string name="erase_progress">%1$d%% · %2$s / %3$s · %4$s/s · %5$s</string>
+    <string name="erase_eta_unknown">남은 시간 계산 중</string>
+    <string name="erase_eta_seconds">약 %1$d초 남음</string>
+    <string name="erase_eta_minutes">약 %1$d분 남음</string>
+    <string name="erase_eta_hours">약 %1$d시간 %2$d분 남음</string>
+    <string name="navigation_remote_header">원격 저장소 (%1$d) %2$s</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_add_storage_google_drive">Google Drive</string>
+    <string name="storage_edit_google_drive_title_add">Add Google Drive</string>
+    <string name="storage_edit_google_drive_title_edit">Edit Google Drive</string>
+    <string name="storage_edit_google_drive_help">1. Enter the ID and secret of your own OAuth client of the \"Desktop app\" type, made in Google Cloud.\n2. Open the approval page and allow access.\n3. Return to the app to finish. If it doesn\'t connect, copy the address in the browser (starting with 127.0.0.1) and paste it below.</string>
+    <string name="storage_edit_google_drive_client_id">Client ID</string>
+    <string name="storage_edit_google_drive_client_id_error">Enter a client ID ending with .apps.googleusercontent.com</string>
+    <string name="storage_edit_google_drive_client_secret">Client secret</string>
+    <string name="storage_edit_google_drive_client_secret_error">Enter the client secret</string>
+    <string name="storage_edit_google_drive_authorize">Open approval page</string>
+    <string name="storage_edit_google_drive_code">Code or address (filled in automatically)</string>
+    <string name="storage_edit_google_drive_code_error">Paste the code or address</string>
+    <string name="storage_edit_google_drive_open_page_first">Open the approval page first</string>
+    <string name="storage_edit_google_drive_name">Name (optional)</string>
+    <string name="storage_edit_google_drive_connect_and_add">Connect and add</string>
+    <string name="storage_edit_google_drive_done_page">Approved. Return to the file manager app.</string>
+</resources>

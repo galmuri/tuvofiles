@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_player_title">동영상 플레이어</string>
+    <string name="video_player_back">뒤로</string>
+    <string name="video_player_play">재생</string>
+    <string name="video_player_pause">일시정지</string>
+    <string name="video_player_rewind">-10초</string>
+    <string name="video_player_forward">+10초</string>
+    <string name="video_player_subtitle">자막</string>
+    <string name="video_player_audio">음성</string>
+    <string name="video_player_rotate">회전</string>
+    <string name="video_player_subtitle_file_format">파일: %1$s</string>
+    <string name="video_player_subtitle_off">자막 끄기</string>
+    <string name="video_player_no_subtitles">자막이 없습니다</string>
+    <string name="video_player_no_audio">선택할 음성이 없습니다</string>
+    <string name="video_player_error">재생할 수 없는 동영상입니다</string>
+    <string name="settings_video_open_in_app_title">동영상을 이 앱에서 바로 열기</string>
+    <string name="settings_video_open_in_app_summary">앱 선택 창 없이 내장 플레이어로 재생합니다</string>
+    <string name="video_player_previous">이전 영상</string>
+    <string name="video_player_next">다음 영상</string>
+    <string name="video_player_speed">배속</string>
+    <string name="video_player_speed_value_format">%1$s배</string>
+    <string name="video_player_resumed_format">%1$s부터 이어서 재생 · 처음부터</string>
+    <string name="video_player_gesture_seek_format">%1$s (%2$s초)</string>
+    <string name="video_player_gesture_volume_format">음량 %1$d%%</string>
+    <string name="video_player_gesture_brightness_format">밝기 %1$d%%</string>
+    <string name="settings_video_auto_next_title">다음 영상 자동 재생</string>
+    <string name="settings_video_auto_next_summary">영상이 끝나면 같은 폴더의 다음 영상을 재생합니다</string>
+</resources>

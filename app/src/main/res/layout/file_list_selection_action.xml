@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<TextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:background="?selectableItemBackground"
+    android:clickable="true"
+    android:drawablePadding="4dp"
+    android:ellipsize="end"
+    android:focusable="true"
+    android:gravity="center_horizontal"
+    android:maxLines="2"
+    android:minHeight="68dp"
+    android:paddingStart="2dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="2dp"
+    android:paddingBottom="8dp"
+    android:textColor="?android:textColorPrimary"
+    android:textSize="13sp" />

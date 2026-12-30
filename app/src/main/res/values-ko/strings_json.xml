@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_viewer_title">JSON 보기·편집</string>
+    <string name="json_viewer_big">8 MB가 넘는 파일입니다. 텍스트로 열어 주세요.</string>
+    <string name="json_copied">복사했습니다</string>
+    <string name="json_saved">저장했습니다</string>
+    <string name="json_expand">모두 펼치기</string>
+    <string name="json_collapse">모두 접기</string>
+    <string name="json_mode_edit">편집</string>
+    <string name="json_mode_tree">트리 보기</string>
+    <string name="json_discard_title">저장하지 않고 나갈까요?</string>
+    <string name="json_discard_message">고친 내용이 사라집니다.</string>
+    <string name="json_discard">나가기</string>
+</resources>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+
+    <string name="settings_show_hidden_files_title">Show hidden files</string>
+    <string name="settings_show_hidden_files_summary">Show files and folders whose names start with a dot</string>
+    <string name="settings_ignore_nomedia_title">Ignore .nomedia</string>
+    <string name="settings_ignore_nomedia_summary">Show thumbnails of pictures and videos in folders that have a .nomedia file</string>
+    <string name="gallery_hide">Hide from gallery</string>
+    <string name="gallery_show">Show in gallery</string>
+    <string name="gallery_hidden_done">A .nomedia file was added. Gallery apps will hide this folder.</string>
+    <string name="gallery_shown_done">The .nomedia file was removed. Gallery apps will show this folder.</string>
+    <string name="gallery_still_hidden">Still hidden because a parent folder has a .nomedia file</string>
+    <string name="gallery_change_failed">Cannot change the .nomedia file in this folder</string>
+
+    <string name="trash_title">Trash</string>
+    <string name="trash_move_title">Move to trash</string>
+    <string name="file_delete_permanently_title">Delete permanently</string>
+    <string name="file_delete_permanently_option">Delete permanently without using the trash</string>
+    <string name="image_viewer_delete_trash_note">It will be moved to the trash.</string>
+    <string name="image_viewer_delete_permanent_note">It will be deleted permanently.</string>
+    <string name="trash_moved_format">Moved to trash: %1$d</string>
+    <string name="trash_move_failed_format">Could not move to trash: %1$d</string>
+    <string name="trash_is_empty">The trash is empty</string>
+    <string name="trash_empty">Empty</string>
+    <string name="trash_restore">Restore</string>
+    <string name="trash_delete_permanently">Delete forever</string>
+    <string name="trash_delete_title">Delete permanently</string>
+    <string name="trash_delete_message_format">Permanently delete the selected items (%1$d)? This cannot be undone.</string>
+    <string name="trash_restored_format">Restored: %1$d</string>
+    <string name="trash_restore_failed_format">Could not restore: %1$d</string>
+    <string name="trash_deleted_format">Deleted: %1$d</string>
+    <string name="trash_delete_failed_format">Could not delete: %1$d</string>
+    <string name="trash_selected_title_format">%1$d selected</string>
+    <string name="trash_item_info_format">Deleted %1$s · %2$s</string>
+    <string name="settings_trash_enabled_title">Use the trash</string>
+    <string name="settings_trash_enabled_summary">Deleted files on internal storage and SD cards can be restored</string>
+    <string name="settings_trash_retention_title">Empty automatically</string>
+    <string-array name="settings_trash_retention_entries">
+        <item>Never</item>
+        <item>After 7 days</item>
+        <item>After 30 days</item>
+        <item>After 90 days</item>
+    </string-array>
+    <string name="settings_open_trash_title">Open the trash</string>
+
+    <string name="backup_category">Backup and restore</string>
+    <string name="backup_title">Back up settings</string>
+    <string name="backup_summary">Settings, bookmarks, storages and background picture</string>
+    <string name="backup_password_message">The backup includes server passwords. Enter a password to encrypt it, or leave both fields empty to save without encryption. A forgotten password cannot be recovered.</string>
+    <string name="backup_password_hint">Password (optional)</string>
+    <string name="backup_password_confirm_hint">Password again</string>
+    <string name="backup_password_space">The password starts or ends with a space</string>
+    <string name="backup_password_mismatch">The passwords do not match</string>
+    <string name="backup_choose_location">Choose location</string>
+    <string name="backup_done">The backup was saved</string>
+    <string name="backup_failed">The backup could not be saved. Please try again.</string>
+    <string name="restore_title">Restore settings</string>
+    <string name="restore_summary">From a backup file</string>
+    <string name="restore_password_title">Password of the backup</string>
+    <string name="restore_password_hint">Password</string>
+    <string name="restore_wrong_password">Wrong password, or the file is damaged</string>
+    <string name="restore_invalid">This is not a usable backup file</string>
+    <string name="restore_message_format">Replace the current settings, bookmarks, storages and background picture with the backup made on %1$s?</string>
+    <string name="restore_confirm">Restore</string>
+    <string name="restore_done">Settings were restored</string>
+    <string name="restore_failed">The settings could not be restored</string>
+</resources>

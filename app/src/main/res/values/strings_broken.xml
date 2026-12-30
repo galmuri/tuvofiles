@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="broken_title">Broken pictures</string>
+    <string name="broken_delete">Delete</string>
+    <string name="broken_select_all">Select all</string>
+    <string name="broken_choose_folder">Choose folder</string>
+    <string name="broken_deep">Careful check (slower)</string>
+    <string name="broken_rescan">Search again</string>
+    <string name="broken_listing_format">Looking for pictures… %1$d</string>
+    <string name="broken_checking_format">Checking… %1$d / %2$d · broken %3$d</string>
+    <string name="broken_result_format">%1$s · checked %2$d pictures · broken %3$d</string>
+    <string name="broken_none">No broken pictures were found.</string>
+    <string name="broken_no_access">The files of the phone can\'t be read. Allow access to all files in the settings of the app.</string>
+    <string name="broken_reason_empty">Empty file (0 bytes)</string>
+    <string name="broken_reason_not_image">Not a picture</string>
+    <string name="broken_reason_incomplete">Cut off in the middle</string>
+    <string name="broken_reason_unreadable">Can\'t be opened</string>
+    <string name="broken_show_folder">Show in folder</string>
+    <string name="broken_only_phone">Only a folder of the phone can be checked.</string>
+    <string name="broken_selected_format">%1$d selected</string>
+    <string name="broken_delete_one_format">Move “%1$s” to the trash? You can get it back from the trash.</string>
+    <string name="broken_delete_many_format">Move %1$d files to the trash? You can get them back from the trash.</string>
+    <string name="broken_to_trash">To trash</string>
+    <string name="broken_delete_forever">Delete for good</string>
+    <string name="broken_forever_message_format">Delete %1$d file(s) for good? This can\'t be undone.</string>
+</resources>

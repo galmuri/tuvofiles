@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sheet_viewer_title">Spreadsheet viewer</string>
+    <string name="sheet_viewer_hold_row">Freeze top rows</string>
+    <string name="sheet_viewer_hold_column">Freeze left columns</string>
+    <string name="sheet_viewer_hidden">Show hidden rows, columns and sheets</string>
+    <string name="sheet_viewer_larger">Larger text</string>
+    <string name="sheet_viewer_smaller">Smaller text</string>
+    <string name="sheet_viewer_encoding">Text encoding</string>
+    <string name="sheet_viewer_encoding_auto">Automatic</string>
+    <string name="sheet_viewer_open_as_text">Open as text</string>
+    <string name="sheet_viewer_old">This is an old Excel file (.xls) or one locked with a password, which can\'t be shown here. Use another app from the menu.</string>
+    <string name="sheet_viewer_big">The table is too large to be shown here.</string>
+    <string name="sheet_viewer_damaged">The file couldn\'t be read. It may be damaged or of a kind that isn\'t supported.</string>
+    <string name="sheet_viewer_graph">Graph</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transfer_bar_cancel_title">Cancel this transfer?</string>
+    <string name="transfer_bar_cancel_confirm">Cancel transfer</string>
+    <string name="transfer_bar_cancel_keep">Keep going</string>
+    <string name="transfer_bar_finished_format">Done · %1$s</string>
+    <string name="transfer_bar_finished_count_format">Done · %1$d files</string>
+</resources>

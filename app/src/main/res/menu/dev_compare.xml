@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_pick_other"
+        android:title="@string/dev_compare_pick_other"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_reload"
+        android:title="@string/dev_reload"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_compare_raw"
+        android:checkable="true"
+        android:title="@string/dev_compare_raw" />
+</menu>

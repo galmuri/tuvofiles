@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+
+    <!-- Put on top of the title bar's theme while the viewer around it is dark. -->
+    <style name="ThemeOverlay.MaterialFiles.ViewerPopupNight" parent="">
+        <item name="popupMenuStyle">@style/Widget.MaterialFiles.ViewerPopupNight</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.MaterialFiles.ViewerPopupNight.Overflow</item>
+        <item name="textAppearanceLargePopupMenu">@style/TextAppearance.MaterialFiles.ViewerPopupNight</item>
+        <item name="textAppearanceSmallPopupMenu">@style/TextAppearance.MaterialFiles.ViewerPopupNight</item>
+        <item name="android:textColorPrimary">@color/viewer_popup_night_text</item>
+        <item name="android:textColorPrimaryDisableOnly">@color/viewer_popup_night_text</item>
+        <item name="android:textColorSecondary">#B8B2AC</item>
+        <item name="colorControlNormal">#B8B2AC</item>
+        <item name="colorOnSurface">#E6E1DC</item>
+    </style>
+
+    <style name="Widget.MaterialFiles.ViewerPopupNight" parent="Widget.MaterialFiles.IosPopupMenu">
+        <item name="android:popupBackground">@drawable/viewer_popup_night</item>
+    </style>
+
+    <style name="Widget.MaterialFiles.ViewerPopupNight.Overflow" parent="Widget.MaterialFiles.IosPopupMenu.Overflow">
+        <item name="android:popupBackground">@drawable/viewer_popup_night</item>
+    </style>
+
+    <style name="TextAppearance.MaterialFiles.ViewerPopupNight" parent="TextAppearance.AppCompat.Widget.PopupMenu.Large">
+        <item name="android:textColor">@color/viewer_popup_night_text</item>
+    </style>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="epub_viewer_title">EPUB 읽기</string>
+    <string name="epub_viewer_toc">목차</string>
+    <string name="epub_viewer_gap_more">줄 간격 넓게</string>
+    <string name="epub_viewer_gap_less">줄 간격 좁게</string>
+    <string name="epub_viewer_damaged">EPUB 책으로 읽을 수 없는 파일입니다(DRM이 걸린 책은 열 수 없습니다).</string>
+    <string name="viewer_font_title">글꼴</string>
+    <string name="viewer_font_default">시스템 글꼴</string>
+    <string name="viewer_font_add">글꼴 파일 추가…</string>
+    <string name="viewer_font_delete">글꼴 지우기…</string>
+    <string name="viewer_font_invalid">쓸 수 있는 글꼴 파일이 아닙니다. .ttf 또는 .otf 파일을 고르세요.</string>
+</resources>

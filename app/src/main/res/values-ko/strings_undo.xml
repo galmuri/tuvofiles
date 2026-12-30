@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="undo_action">되돌리기</string>
+    <string name="undo_rename">이름을 바꿨습니다</string>
+    <string name="undo_move">이동했습니다</string>
+    <string name="undo_delete">휴지통으로 옮겼습니다</string>
+    <string name="undo_nothing">되돌릴 항목이 없습니다 (아직 이동 중이거나 이미 바뀌었습니다)</string>
+    <string name="undo_restored_format">%1$d개를 복원했습니다</string>
+</resources>

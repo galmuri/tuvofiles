@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_add_storage_dropbox">Dropbox</string>
+    <string name="storage_edit_dropbox_title_add">Add Dropbox</string>
+    <string name="storage_edit_dropbox_title_edit">Edit Dropbox</string>
+    <string name="storage_edit_dropbox_help">1. Enter the App key of your Dropbox app.\n2. Open the approval page and allow access.\n3. Copy the code shown, and paste it here.</string>
+    <string name="storage_edit_dropbox_app_key">App key</string>
+    <string name="storage_edit_dropbox_app_key_error">Enter the App key (lowercase letters and digits)</string>
+    <string name="storage_edit_dropbox_authorize">Open approval page</string>
+    <string name="storage_edit_dropbox_code">Code</string>
+    <string name="storage_edit_dropbox_code_error">Paste the code</string>
+    <string name="storage_edit_dropbox_open_page_first">Open the approval page first, then paste the new code</string>
+    <string name="storage_edit_dropbox_name">Name (optional)</string>
+    <string name="storage_edit_dropbox_connect_and_add">Connect and add</string>
+</resources>

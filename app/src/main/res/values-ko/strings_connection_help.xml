@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_help_offline">휴대폰이 네트워크에 연결되어 있지 않습니다.\nWi\u2011Fi나 모바일 데이터를 확인하세요.</string>
+    <string name="connection_help_host_not_found">서버 주소를 찾을 수 없습니다.\n주소와 네트워크를 확인하세요.</string>
+    <string name="connection_help_unreachable">지금 네트워크에서는 서버에 닿지 않습니다.</string>
+    <string name="connection_help_refused">서버가 연결을 거절했습니다.\n서버가 켜져 있는지, 포트가 맞는지 확인하세요.</string>
+    <string name="connection_help_timeout">서버가 응답하지 않습니다.</string>
+    <string name="connection_help_security">보안 연결에 실패했습니다.\n프로토콜과 인증서를 확인하세요.</string>
+    <string name="connection_help_login_failed">로그인에 실패했습니다.\n사용자 이름과 암호를 확인하세요.</string>
+    <string name="connection_help_no_permission">이 폴더를 열 권한이 없습니다.</string>
+    <string name="connection_help_not_found">폴더가 없습니다.\n옮겼거나 삭제했을 수 있습니다.</string>
+    <string name="connection_help_disconnected">연결이 끊어졌습니다.</string>
+    <string name="connection_help_other">폴더를 열지 못했습니다.</string>
+    <string name="connection_help_hint_vpn_off">집 내부 주소입니다. 밖이라면 VPN을 켜세요.</string>
+    <string name="connection_help_hint_vpn_on">VPN은 켜져 있습니다. 통신이 되는지, 서버가 켜져 있는지 확인하세요.</string>
+    <string name="connection_help_retry">다시 시도</string>
+    <string name="connection_help_settings">연결 설정</string>
+    <string name="connection_help_details">자세히</string>
+    <string name="connection_help_certificate">서버 인증서를 아직 허용하지 않았습니다.\n인증서를 확인한 뒤 연결하세요.</string>
+    <string name="connection_help_certificate_changed">서버 인증서가 이전에 허용한 것과 다릅니다.\n주의해서 확인하세요.</string>
+    <string name="connection_help_check_certificate">인증서 확인</string>
+</resources>

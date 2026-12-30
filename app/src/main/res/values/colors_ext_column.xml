@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The extension column of the file list, by category (the same as the recent files). -->
+    <color name="ext_photo">#2E7D32</color>
+    <color name="ext_media">#8E24AA</color>
+    <color name="ext_document">#1565C0</color>
+    <color name="ext_development">#E65100</color>
+    <color name="ext_archive">#6D4C41</color>
+    <color name="ext_apk">#AD1457</color>
+</resources>

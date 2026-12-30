@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'">
+<title>JSON</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<nav id="tabs"><button id="tabTree"></button><button id="tabEdit"></button></nav>
+<main id="tree"></main>
+<section id="edit" hidden>
+  <div id="tools">
+    <button id="tidy"></button><button id="pack"></button><button id="save"></button><button id="revert"></button>
+  </div>
+  <div id="status"></div>
+  <textarea id="text" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+</section>
+<div id="menu" hidden></div>
+<pre id="printArea"></pre>
+<div id="treeBar" hidden><span id="barText"></span><button id="barUndo"></button><button id="barSave"></button></div>
+<div id="dialog" hidden>
+  <div class="panel">
+    <div id="dlgTitle"></div>
+    <label id="keyRow"><span id="keyLabel"></span><input id="dlgKey" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></label>
+    <div id="typeRow"></div>
+    <textarea id="dlgValue" rows="4" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+    <div id="dlgError"></div>
+    <div class="buttons"><button id="dlgCancel"></button><button id="dlgOk"></button></div>
+  </div>
+</div>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

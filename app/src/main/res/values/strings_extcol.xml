@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_file_list_extension_column_title">Show extensions in a column</string>
+    <string name="settings_file_list_extension_column_summary">In list views, the extension is shown at the right, in a color by kind of file</string>
+    <string name="file_list_action_extension_column">Extension column</string>
+</resources>

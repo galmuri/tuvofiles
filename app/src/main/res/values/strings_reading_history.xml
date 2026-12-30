@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reading_history_title">Recently read</string>
+    <string name="reading_history_empty">No documents read yet.\nPDF, EPUB, text and HWP documents you read appear here.</string>
+    <string name="reading_history_clear">Clear history</string>
+    <string name="reading_history_clear_message">Clear the list of read documents? The files and reading positions are kept.</string>
+    <string name="reading_history_remove">Remove from list (file is kept)</string>
+    <string name="reading_history_removed">Removed from the list.</string>
+    <string name="reading_history_locked_format">%d locked remote documents are hidden until unlocked.</string>
+    <string name="reading_history_percent_format">%d%%</string>
+    <string name="reading_history_remote">Record remote documents</string>
+    <string name="reading_history_remote_off_message">Remote documents (FTP, cloud) will no longer be recorded or have their reading position kept, and the remote entries and positions already saved are removed. Bookmarks are kept. Continue?</string>
+    <string name="reading_history_servers">Servers to record</string>
+    <string name="reading_history_servers_title">Servers to record (unchecking one removes its records)</string>
+    <string name="reading_history_no_servers">No remote servers are set up.</string>
+    <string name="reading_history_filter_all">All</string>
+    <string name="reading_history_filter_reading">Reading</string>
+    <string name="reading_history_filter_done">Finished</string>
+    <string name="reading_history_mark_done">Mark as finished</string>
+    <string name="reading_history_mark_reading">Mark as still reading</string>
+    <string name="reading_history_done_tag">Finished</string>
+    <string name="reading_continue_subtitle">Continue reading · %s</string>
+    <string name="reading_history_expire">Delete old records</string>
+    <string name="reading_history_expire_30">After 30 days (default)</string>
+    <string name="reading_history_expire_90">After 90 days</string>
+    <string name="reading_history_expire_never">Never</string>
+    <string name="reading_history_home">Show \"continue reading\" on home</string>
+    <string name="reading_history_swiped">Removed from continue reading.</string>
+    <string name="reading_history_pin">Pin to home</string>
+    <string name="reading_history_unpin">Unpin</string>
+    <string name="reading_history_open_folder">Open folder</string>
+    <string name="reading_history_pin_full">Up to 5 documents can be pinned.</string>
+    <string name="reading_folder_internal">Internal storage</string>
+    <string name="reading_folder_sd_card">SD card</string>
+    <string name="viewer_file_info">File information</string>
+    <string name="viewer_file_info_name">Name\n%s</string>
+    <string name="viewer_file_info_folder">Folder\n%s</string>
+    <string name="viewer_file_info_size">Size\n%1$s (%2$s bytes)</string>
+    <string name="viewer_file_info_time">Modified\n%s</string>
+    <string name="viewer_file_info_copy_path">Copy path</string>
+</resources>

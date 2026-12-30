@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recent_title">Recent files</string>
+    <string name="recent_period">Period</string>
+    <string name="recent_refresh">Search again</string>
+    <string name="recent_all">All</string>
+    <string name="recent_photo">Photos</string>
+    <string name="recent_media">Video &amp; audio</string>
+    <string name="recent_document">Documents</string>
+    <string name="recent_development">Development</string>
+    <string name="recent_archive">Archives</string>
+    <string name="recent_apk">APK</string>
+    <string name="recent_days_1">Last 24 hours</string>
+    <string name="recent_days_3">Last 3 days</string>
+    <string name="recent_days_7">Last 7 days</string>
+    <string name="recent_days_14">Last 14 days</string>
+    <string name="recent_days_30">Last 30 days</string>
+    <string name="recent_info_format">%1$s · %2$d files</string>
+    <string name="recent_info_capped_format">%1$s · newest %2$d files</string>
+    <string name="recent_scanning_format">Searching… %1$d folders</string>
+    <string name="recent_empty">No files changed in this period.</string>
+    <string name="recent_no_access">The files of the phone can\'t be read. Allow access to all files in the settings of the app.</string>
+    <string name="recent_open">Open</string>
+    <string name="recent_show_folder">Show in folder</string>
+    <string name="recent_share">Share</string>
+    <string name="recent_gone">The file is gone.</string>
+    <string name="recent_delete">Delete</string>
+    <string name="recent_select">Select several</string>
+    <string name="recent_select_all">Select all</string>
+    <string name="recent_selected_format">%1$d selected</string>
+    <string name="recent_delete_one_format">Move “%1$s” to the trash? You can get it back from the trash.</string>
+    <string name="recent_delete_many_format">Move %1$d files to the trash? You can get them back from the trash.</string>
+    <string name="recent_to_trash">To trash</string>
+    <string name="recent_delete_forever">Delete for good</string>
+    <string name="recent_forever_message_format">Delete %1$d file(s) for good? This can\'t be undone.</string>
+    <string name="recent_deleted_format">Deleted %1$d file(s)</string>
+</resources>

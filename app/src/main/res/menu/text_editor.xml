@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2019 Hai Zhang <dreaming.in.code.zh@gmail.com>
+  ~ All Rights Reserved.
+  -->
+
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <item
+        android:id="@+id/action_undo"
+        android:icon="@drawable/undo_icon_control_normal_24dp"
+        android:title="@string/notepad_undo"
+        app:showAsAction="always"
+        tools:ignore="AlwaysShowAction" />
+
+    <item
+        android:id="@+id/action_redo"
+        android:icon="@drawable/redo_icon_control_normal_24dp"
+        android:title="@string/notepad_redo"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_save"
+        android:icon="@drawable/save_icon_control_normal_24dp"
+        android:title="@string/save"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_new"
+        android:title="@string/notepad_new" />
+
+    <item
+        android:id="@+id/action_open"
+        android:title="@string/notepad_open" />
+
+    <item
+        android:id="@+id/action_save_as"
+        android:title="@string/notepad_save_as" />
+
+    <item
+        android:id="@+id/action_print"
+        android:title="@string/notepad_print" />
+
+    <item
+        android:id="@+id/action_find"
+        android:title="@string/notepad_find_replace" />
+
+    <item
+        android:id="@+id/action_go_to_line"
+        android:title="@string/notepad_go_to_line" />
+
+    <item
+        android:id="@+id/action_convert_epub"
+        android:title="@string/epub_convert_menu" />
+
+    <item
+        android:id="@+id/action_bookmarks"
+        android:title="@string/notepad_bookmarks" />
+
+    <item
+        android:id="@+id/action_select_all"
+        android:title="@string/notepad_select_all" />
+
+    <item
+        android:id="@+id/action_insert_date_time"
+        android:title="@string/notepad_insert_date_time" />
+
+    <item
+        android:id="@+id/action_view_options"
+        android:title="@string/notepad_view">
+        <menu>
+            <item
+                android:id="@+id/action_text_larger"
+                android:title="@string/notepad_text_larger" />
+            <item
+                android:id="@+id/action_text_smaller"
+                android:title="@string/notepad_text_smaller" />
+            <item
+                android:id="@+id/action_word_wrap"
+                android:checkable="true"
+                android:title="@string/notepad_word_wrap" />
+            <item
+                android:id="@+id/action_reflow"
+                android:title="@string/notepad_reflow" />
+            <item
+                android:id="@+id/action_font"
+                android:title="@string/viewer_font_title" />
+            <item
+                android:id="@+id/action_monospace"
+                android:checkable="true"
+                android:title="@string/notepad_monospace" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_read_as"
+        android:title="@string/notepad_read_as">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/action_read_auto"
+                    android:title="@string/notepad_encoding_auto" />
+                <item
+                    android:id="@+id/action_read_utf8"
+                    android:title="@string/notepad_encoding_utf8" />
+                <item
+                    android:id="@+id/action_read_korean"
+                    android:title="@string/notepad_encoding_korean" />
+                <item
+                    android:id="@+id/action_read_utf16"
+                    android:title="@string/notepad_encoding_utf16" />
+                <item
+                    android:id="@+id/action_read_other"
+                    android:title="@string/notepad_encoding_other" />
+            </group>
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_save_format"
+        android:title="@string/notepad_save_format">
+        <menu>
+            <group
+                android:id="@+id/group_save_charset"
+                android:checkableBehavior="all">
+                <item
+                    android:id="@+id/action_save_utf8"
+                    android:title="@string/notepad_encoding_utf8" />
+                <item
+                    android:id="@+id/action_save_utf8_bom"
+                    android:title="@string/notepad_encoding_utf8_bom" />
+                <item
+                    android:id="@+id/action_save_korean"
+                    android:title="@string/notepad_encoding_korean" />
+                <item
+                    android:id="@+id/action_save_utf16"
+                    android:title="@string/notepad_encoding_utf16" />
+            </group>
+            <group
+                android:id="@+id/group_line_ending"
+                android:checkableBehavior="all">
+                <item
+                    android:id="@+id/action_line_ending_crlf"
+                    android:title="@string/notepad_line_ending_crlf" />
+                <item
+                    android:id="@+id/action_line_ending_lf"
+                    android:title="@string/notepad_line_ending_lf" />
+            </group>
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_reload"
+        android:title="@string/reload" />
+</menu>

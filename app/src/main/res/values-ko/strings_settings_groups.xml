@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_group_theme">테마·배경</string>
+    <string name="settings_group_font">글꼴·크기</string>
+    <string name="settings_group_file_list">파일 목록</string>
+    <string name="settings_group_tabs_storage">탭·저장소</string>
+    <string name="settings_group_remote">원격 저장소</string>
+    <string name="settings_group_open_transfer">열기·전송</string>
+    <string name="settings_app_font_title">앱 글꼴</string>
+    <string name="settings_app_font_summary">앱 화면 글꼴. 문서 뷰어는 각자의 글꼴 설정을 따름</string>
+    <string name="settings_app_font_summary_format">%1$s</string>
+    <string name="settings_app_font_restart">앱을 완전히 종료한 뒤 다시 열면 기본 글꼴로 돌아갑니다.</string>
+</resources>

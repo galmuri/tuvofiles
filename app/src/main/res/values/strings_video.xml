@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_player_title">Video player</string>
+    <string name="video_player_back">Back</string>
+    <string name="video_player_play">Play</string>
+    <string name="video_player_pause">Pause</string>
+    <string name="video_player_rewind">-10 s</string>
+    <string name="video_player_forward">+10 s</string>
+    <string name="video_player_subtitle">Subtitles</string>
+    <string name="video_player_audio">Audio</string>
+    <string name="video_player_rotate">Rotate</string>
+    <string name="video_player_subtitle_file_format">File: %1$s</string>
+    <string name="video_player_subtitle_off">No subtitles</string>
+    <string name="video_player_no_subtitles">No subtitles found</string>
+    <string name="video_player_no_audio">No audio tracks</string>
+    <string name="video_player_error">This video cannot be played</string>
+    <string name="settings_video_open_in_app_title">Play videos in this app</string>
+    <string name="settings_video_open_in_app_summary">Play right away in the built-in player instead of asking which app to use</string>
+    <string name="video_player_previous">Previous video</string>
+    <string name="video_player_next">Next video</string>
+    <string name="video_player_speed">Speed</string>
+    <string name="video_player_speed_value_format">%1$sx</string>
+    <string name="video_player_resumed_format">Resumed at %1$s · Start over</string>
+    <string name="video_player_gesture_seek_format">%1$s (%2$s s)</string>
+    <string name="video_player_gesture_volume_format">Volume %1$d%%</string>
+    <string name="video_player_gesture_brightness_format">Brightness %1$d%%</string>
+    <string name="settings_video_auto_next_title">Play the next video</string>
+    <string name="settings_video_auto_next_summary">When a video ends, play the next one in the same folder</string>
+</resources>
