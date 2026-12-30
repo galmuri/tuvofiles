@@ -11,6 +11,15 @@ An Android file manager with a built-in document reader.
 - FTP 서버, 설정 백업·복원, 일괄 이름 변경, 파일 내용 검색
 - 개발자 도구: HEX/SREC 주소 기준 비교, 로그 키워드 필터
 
+## 화면
+
+<p>
+  <img src="screenshots/1_home.jpg" width="200" alt="홈">
+  <img src="screenshots/2_menu.jpg" width="200" alt="메뉴">
+  <img src="screenshots/3_dropbox.jpg" width="200" alt="원격 저장소">
+  <img src="screenshots/4_about.jpg" width="200" alt="정보">
+</p>
+
 ## 설치
 
 1. [tuvofiles.apk 내려받기](https://github.com/galmuri/tuvofiles/raw/main/releases/tuvofiles.apk)를 눌러 APK를 받습니다.
