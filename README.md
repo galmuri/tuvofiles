@@ -13,7 +13,7 @@ An Android file manager with a built-in document reader.
 
 ## 설치
 
-1. [Releases](../../releases)에서 APK를 내려받습니다.
+1. [tuvofiles.apk 내려받기](https://github.com/galmuri/tuvofiles/raw/main/releases/tuvofiles.apk)를 눌러 APK를 받습니다.
 2. 처음 한 번 "출처를 알 수 없는 앱 설치"를 허용합니다.
 3. 갤럭시에서 설치가 막히면 "보안 위험 자동 차단"을 잠시 끄고, 설치 후 다시 켭니다.
 
