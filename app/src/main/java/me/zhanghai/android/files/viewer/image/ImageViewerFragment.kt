@@ -124,6 +124,8 @@ class ImageViewerFragment : Fragment(), ConfirmDeleteDialogFragment.Listener {
 
         val activity = activity as AppCompatActivity
         activity.setSupportActionBar(binding.toolbar)
+        // The name of the file is not shown, so that someone nearby does not read it.
+        activity.supportActionBar!!.setDisplayShowTitleEnabled(false)
         activity.supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         // Our app bar will draw the status bar background.
         activity.window.statusBarColor = Color.TRANSPARENT

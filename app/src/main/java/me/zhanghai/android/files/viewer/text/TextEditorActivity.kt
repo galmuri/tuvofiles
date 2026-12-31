@@ -5,6 +5,7 @@
 
 package me.zhanghai.android.files.viewer.text
 
+import android.view.KeyEvent
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -33,6 +34,10 @@ class TextEditorActivity : AppActivity() {
         }
         ViewerNight.applySaved(this)
     }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+        (this::fragment.isInitialized && fragment.onKeyEvent(event)) ||
+            super.dispatchKeyEvent(event)
 
     override fun onSupportNavigateUp(): Boolean {
         if (fragment.onSupportNavigateUp()) {

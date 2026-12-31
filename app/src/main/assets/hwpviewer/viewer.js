@@ -1304,3 +1304,47 @@ async function start() {
 }
 
 start();
+
+// A tap near the left or right edge turns the page by a screen's worth.
+const TAP_EDGE = 0.25;
+function edgeOf(x) {
+  const view = window.visualViewport;
+  const at = (x - view.offsetLeft) / view.width;
+  if (at >= TAP_EDGE && at <= 1 - TAP_EDGE) {
+    return 0;
+  }
+  // With one hand mode both edges go on.
+  return at > 1 - TAP_EDGE || window.Native?.isOneHand?.() ? 1 : -1;
+}
+const canTurn = () => !isEditing && !stamp;
+function turnScreen(direction) {
+  if (canTurn()) {
+    window.scrollBy({
+      top: direction * Math.max(100, window.visualViewport.height - 48), behavior: 'instant'
+    });
+  }
+}
+let pageTap = null;
+document.addEventListener('touchstart', event => {
+  pageTap = event.touches.length === 1 && canTurn() && !event.target.closest?.('a, input, textarea, button, .stamp')
+    ? { x: event.touches[0].clientX, y: event.touches[0].clientY, time: Date.now() }
+    : null;
+}, { passive: true });
+document.addEventListener('touchmove', event => {
+  if (pageTap && (event.touches.length > 1 || Math.hypot(
+    event.touches[0].clientX - pageTap.x, event.touches[0].clientY - pageTap.y) > 10)) {
+    pageTap = null;
+  }
+}, { passive: true });
+document.addEventListener('touchend', () => {
+  const tap = pageTap;
+  pageTap = null;
+  // A long press selects text, and a tap with text selected only takes the selection away.
+  if (tap && Date.now() - tap.time < 400 && String(window.getSelection?.() ?? '') === '') {
+    const direction = edgeOf(tap.x);
+    if (direction) {
+      turnScreen(direction);
+    }
+  }
+}, { passive: true });
+window.hwpViewerPage.turn = turnScreen;

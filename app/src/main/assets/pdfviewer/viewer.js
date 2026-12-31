@@ -88,6 +88,7 @@ const drafts = createDrafts({
   inkType: AnnotationEditorType.INK,
   prepare: () => addMemoPictures(),
   isSaving: () => isSaving,
+  hasChanges: () => hasSomethingToSave(),
   send(data, length) {
     Native.onDraftStart();
     sendChunks(data, chunk => Native.onDraftChunk(chunk));
@@ -133,10 +134,44 @@ async function open() {
     Native.onError(String(error && error.message || error));
     return;
   }
-  pdfDocument.annotationStorage.onSetModified = () => Native.onModified();
+  const storage = pdfDocument.annotationStorage;
+  storage.onSetModified = () => {
+    // Drawing a page with radio buttons or check boxes already puts their values into the
+    // storage, which PDF.js reports as a change and would make leaving ask about saving. In a
+    // tool the report is taken as it is, because what is being written is not there to see yet.
+    if (viewer.annotationEditorMode === AnnotationEditorType.NONE && !hasSomethingToSave()) {
+      // So that the next change is reported again.
+      storage.resetModified();
+      return;
+    }
+    Native.onModified();
+  };
   Native.onExtractable(await isExtractable());
   viewer.setDocument(pdfDocument);
   linkService.setDocument(pdfDocument, null);
+}
+
+// Whether a form has been filled in by hand since the document was opened or saved.
+let hasTypedIntoForm = false;
+for (const type of ['input', 'change']) {
+  // Before PDF.js takes the value over, so that the report of the change finds this set.
+  container.addEventListener(type, () => { hasTypedIntoForm = true; }, true);
+}
+
+// Whether there is something that the user has added, removed or filled in. The values that
+// PDF.js itself sets for a form are plain ones, unlike what is added or removed.
+function hasSomethingToSave() {
+  if (hasTypedIntoForm) {
+    return true;
+  }
+  try {
+    return Array.from(pdfDocument.annotationStorage).some(([, entry]) =>
+      typeof entry?.serialize === 'function' || entry?.annotationType !== undefined ||
+      entry?.deleted);
+  } catch (error) {
+    // Better to ask once too often than to lose a change.
+    return true;
+  }
 }
 
 // A document may forbid putting its pages into another one.
@@ -717,6 +752,7 @@ window.pdfViewerPage = {
   },
   saved() {
     hasBeenSaved = true;
+    hasTypedIntoForm = false;
     drafts.saved();
   },
   // Highlights the selected text. Without a selection, highlights can be changed instead.
@@ -856,7 +892,9 @@ container.addEventListener('touchcancel', endPinch);
 // Tapping twice switches between the width of the screen and a closer look.
 let isZoomedByTap = false;
 container.addEventListener('dblclick', event => {
-  if (!pdfDocument || viewer.annotationEditorMode !== AnnotationEditorType.NONE) {
+  // At the edges two quick taps turn two pages.
+  if (!pdfDocument || viewer.annotationEditorMode !== AnnotationEditorType.NONE ||
+      edgeOf(event.clientX) !== 0) {
     return;
   }
   getSelection()?.removeAllRanges();
@@ -869,3 +907,47 @@ container.addEventListener('dblclick', event => {
 });
 
 open();
+
+// A tap near the left or right edge turns the page by a screen's worth.
+const TAP_EDGE = 0.25;
+function edgeOf(x) {
+  const view = window.visualViewport;
+  const at = (x - view.offsetLeft) / view.width;
+  if (at >= TAP_EDGE && at <= 1 - TAP_EDGE) {
+    return 0;
+  }
+  // With one hand mode both edges go on.
+  return at > 1 - TAP_EDGE || window.Native?.isOneHand?.() ? 1 : -1;
+}
+const canTurn = () => Boolean(pdfDocument) && viewer.annotationEditorMode === AnnotationEditorType.NONE;
+function turnScreen(direction) {
+  if (canTurn()) {
+    container.scrollBy({
+      top: direction * Math.max(100, container.clientHeight - 48), behavior: 'instant'
+    });
+  }
+}
+let pageTap = null;
+document.addEventListener('touchstart', event => {
+  pageTap = event.touches.length === 1 && canTurn() && !event.target.closest?.('a, input, textarea, select, button, label, .linkAnnotation, .annotationLayer section')
+    ? { x: event.touches[0].clientX, y: event.touches[0].clientY, time: Date.now() }
+    : null;
+}, { passive: true });
+document.addEventListener('touchmove', event => {
+  if (pageTap && (event.touches.length > 1 || Math.hypot(
+    event.touches[0].clientX - pageTap.x, event.touches[0].clientY - pageTap.y) > 10)) {
+    pageTap = null;
+  }
+}, { passive: true });
+document.addEventListener('touchend', () => {
+  const tap = pageTap;
+  pageTap = null;
+  // A long press selects text, and a tap with text selected only takes the selection away.
+  if (tap && Date.now() - tap.time < 400 && String(window.getSelection?.() ?? '') === '') {
+    const direction = edgeOf(tap.x);
+    if (direction) {
+      turnScreen(direction);
+    }
+  }
+}, { passive: true });
+window.pdfViewerPage.turn = turnScreen;

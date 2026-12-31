@@ -1,5 +1,6 @@
 package me.zhanghai.android.files.viewer.epub
 
+import me.zhanghai.android.files.viewer.ViewerPaging
 import me.zhanghai.android.files.viewer.ViewerDialogBuilder
 import me.zhanghai.android.files.util.IosMotion
 import me.zhanghai.android.files.viewer.ViewerLoading
@@ -97,6 +98,8 @@ class EpubViewerActivity : AppActivity() {
         binding = MdViewerActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
+        // The name of the file is not shown, so that someone nearby does not read it.
+        supportActionBar!!.setDisplayShowTitleEnabled(false)
         applyChromeNight()
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         onBackPressedDispatcher.addCallback(this, searchBackCallback)
@@ -235,6 +238,10 @@ class EpubViewerActivity : AppActivity() {
 
     // Menu.
 
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+        ViewerPaging.onKeyEvent(this, event, webView != null) { runInPage("turn($it)") } ||
+            super.dispatchKeyEvent(event)
+
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         super.onCreateOptionsMenu(menu)
 
@@ -242,6 +249,7 @@ class EpubViewerActivity : AppActivity() {
         me.zhanghai.android.files.viewer.FileInfoMenu.addTo(menu, this) {
             if (::path.isInitialized) path else null
         }
+        ViewerPaging.addMenuItem(this, menu)
         return true
     }
 
@@ -260,6 +268,10 @@ class EpubViewerActivity : AppActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean =
         when (item.itemId) {
+            R.id.action_volume_paging, R.id.action_one_hand -> {
+                ViewerPaging.toggle(this, item)
+                true
+            }
             R.id.action_search -> {
                 openSearch()
                 true
@@ -537,6 +549,9 @@ class EpubViewerActivity : AppActivity() {
 
     /** What the page tells the app. These are called on a thread of the web view. */
     private inner class Bridge {
+        @JavascriptInterface
+        fun isOneHand(): Boolean = ViewerPaging.isOneHand(this@EpubViewerActivity)
+
         /** A small tick of the phone when letting go would turn the chapter. */
         @JavascriptInterface
         fun onTick() {

@@ -257,5 +257,11 @@
         <copyright>Copyright © 2019 RIDI &amp; Sandoll. All rights reserved. Font designed by Sandoll Inc.</copyright>
         <license>SIL Open Font License v1.1</license>
     </notice>
+    <notice>
+        <name>sora-editor</name>
+        <url>https://github.com/Rosemoe/sora-editor</url>
+        <copyright>Copyright © 2020-2026 Rosemoe</copyright>
+        <license>GNU Lesser General Public License 2.1</license>
+    </notice>
 
 </notices>

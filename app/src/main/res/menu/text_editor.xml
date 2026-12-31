@@ -24,6 +24,12 @@
         app:showAsAction="always" />
 
     <item
+        android:id="@+id/action_full_screen"
+        android:icon="@drawable/fullscreen_icon_control_normal_24dp"
+        android:title="@string/html_viewer_full_screen"
+        app:showAsAction="always" />
+
+    <item
         android:id="@+id/action_save"
         android:icon="@drawable/save_icon_control_normal_24dp"
         android:title="@string/save"
@@ -80,11 +86,20 @@
                 android:id="@+id/action_text_smaller"
                 android:title="@string/notepad_text_smaller" />
             <item
+                android:id="@+id/action_keep_screen_on"
+                android:checkable="true"
+                android:title="@string/notepad_keep_screen_on" />
+            <item
+                android:id="@+id/action_line_number"
+                android:checkable="true"
+                android:title="@string/notepad_line_number" />
+            <item
                 android:id="@+id/action_word_wrap"
                 android:checkable="true"
                 android:title="@string/notepad_word_wrap" />
             <item
                 android:id="@+id/action_reflow"
+                android:checkable="true"
                 android:title="@string/notepad_reflow" />
             <item
                 android:id="@+id/action_font"

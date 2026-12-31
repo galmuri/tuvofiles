@@ -20,6 +20,31 @@ class TextEditorPreferences(context: Context) {
             preferences.edit().putBoolean(KEY_WORD_WRAP, value).apply()
         }
 
+    /** Whether broken lines are shown joined. The files themselves are not changed by this. */
+    var isJoinLines: Boolean
+        get() = preferences.getBoolean(KEY_JOIN_LINES, false)
+        set(value) {
+            preferences.edit().putBoolean(KEY_JOIN_LINES, value).apply()
+        }
+
+    var isKeepScreenOn: Boolean
+        get() = preferences.getBoolean(KEY_KEEP_SCREEN_ON, false)
+        set(value) {
+            preferences.edit().putBoolean(KEY_KEEP_SCREEN_ON, value).apply()
+        }
+
+    var isFullScreen: Boolean
+        get() = preferences.getBoolean(KEY_FULL_SCREEN, false)
+        set(value) {
+            preferences.edit().putBoolean(KEY_FULL_SCREEN, value).apply()
+        }
+
+    var isLineNumber: Boolean
+        get() = preferences.getBoolean(KEY_LINE_NUMBER, false)
+        set(value) {
+            preferences.edit().putBoolean(KEY_LINE_NUMBER, value).apply()
+        }
+
     var isMonospace: Boolean
         get() = preferences.getBoolean(KEY_MONOSPACE, false)
         set(value) {
@@ -30,6 +55,10 @@ class TextEditorPreferences(context: Context) {
         private const val KEY_TEXT_SIZE = "text_size"
         private const val KEY_WORD_WRAP = "word_wrap"
         private const val KEY_MONOSPACE = "monospace"
+        private const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
+        private const val KEY_FULL_SCREEN = "full_screen"
+        private const val KEY_LINE_NUMBER = "line_number"
+        private const val KEY_JOIN_LINES = "join_lines"
 
         private const val DEFAULT_TEXT_SIZE_SP = 18
         const val MIN_TEXT_SIZE_SP = 12

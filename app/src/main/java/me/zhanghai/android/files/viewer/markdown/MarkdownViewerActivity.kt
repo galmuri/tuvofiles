@@ -1,5 +1,6 @@
 package me.zhanghai.android.files.viewer.markdown
 
+import me.zhanghai.android.files.viewer.ViewerPaging
 import me.zhanghai.android.files.util.IosMotion
 import android.annotation.SuppressLint
 import android.content.ComponentName
@@ -86,6 +87,8 @@ class MarkdownViewerActivity : AppActivity() {
         binding = MdViewerActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
+        // The name of the file is not shown, so that someone nearby does not read it.
+        supportActionBar!!.setDisplayShowTitleEnabled(false)
         applyChromeNight()
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         onBackPressedDispatcher.addCallback(this, searchBackCallback)
@@ -223,6 +226,10 @@ class MarkdownViewerActivity : AppActivity() {
 
     // Menu.
 
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+        ViewerPaging.onKeyEvent(this, event, webView != null) { runInPage("turn($it)") } ||
+            super.dispatchKeyEvent(event)
+
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         super.onCreateOptionsMenu(menu)
 
@@ -230,6 +237,7 @@ class MarkdownViewerActivity : AppActivity() {
         me.zhanghai.android.files.viewer.FileInfoMenu.addTo(menu, this) {
             if (::path.isInitialized) path else null
         }
+        ViewerPaging.addMenuItem(this, menu)
         return true
     }
 
@@ -247,6 +255,10 @@ class MarkdownViewerActivity : AppActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean =
         when (item.itemId) {
+            R.id.action_volume_paging, R.id.action_one_hand -> {
+                ViewerPaging.toggle(this, item)
+                true
+            }
             R.id.action_search -> {
                 openSearch()
                 true
@@ -427,6 +439,9 @@ class MarkdownViewerActivity : AppActivity() {
 
     /** What the page tells the app. These are called on a thread of the web view. */
     private inner class Bridge {
+        @JavascriptInterface
+        fun isOneHand(): Boolean = ViewerPaging.isOneHand(this@MarkdownViewerActivity)
+
         @JavascriptInterface
         fun onReady() {
             postFromPage {}

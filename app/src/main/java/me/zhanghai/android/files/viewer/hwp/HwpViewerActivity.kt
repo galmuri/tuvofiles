@@ -1,5 +1,9 @@
 package me.zhanghai.android.files.viewer.hwp
 
+import me.zhanghai.android.files.viewer.ViewerFullScreen
+import me.zhanghai.android.files.viewer.ViewerPaging
+import me.zhanghai.android.files.viewer.showModifiedColor
+import me.zhanghai.android.files.viewer.showModifiedMark
 import me.zhanghai.android.files.viewer.ViewerDialogBuilder
 import me.zhanghai.android.files.viewer.ViewerLoading
 import me.zhanghai.android.files.viewer.ViewerWood
@@ -100,6 +104,7 @@ class HwpViewerActivity : AppActivity() {
     private var pageCount = 0
 
     private var currentPage = 1
+    private lateinit var fullScreen: ViewerFullScreen
 
     private var hasPageAnswered = false
 
@@ -206,12 +211,17 @@ class HwpViewerActivity : AppActivity() {
         binding = HwpViewerActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
+        // The name of the file is not shown, so that someone nearby does not read it.
+        supportActionBar!!.setDisplayShowTitleEnabled(false)
         applyChromeNight()
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         // The last one added comes first.
         onBackPressedDispatcher.addCallback(this, editBackCallback)
         onBackPressedDispatcher.addCallback(this, searchBackCallback)
         onBackPressedDispatcher.addCallback(this, printBackCallback)
+        fullScreen = ViewerFullScreen(
+            this, "hwp_full_screen", listOf(binding.toolbar, binding.pageBar)
+        )
         currentPage = savedInstanceState?.getInt(STATE_PAGE) ?: positionStore.load(positionKey)
         applyKeepScreenOn()
         setUpSearch()
@@ -406,6 +416,11 @@ class HwpViewerActivity : AppActivity() {
         binding.pageText.isEnabled = isShown
         binding.searchButton.isEnabled = isShown
         binding.editButton.isEnabled = isShown && !isEditing
+        if (::fullScreen.isInitialized) {
+            fullScreen.update(
+                pageCount > 0 && !isEditing, currentPage.toFloat() / pageCount.coerceAtLeast(1)
+            )
+        }
     }
 
     private fun runInPage(call: String) {
@@ -414,6 +429,18 @@ class HwpViewerActivity : AppActivity() {
 
     // Menu.
 
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+        ViewerPaging.onKeyEvent(this, event, webView != null) { runInPage("turn($it)") } ||
+            super.dispatchKeyEvent(event)
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+
+        if (::fullScreen.isInitialized) {
+            fullScreen.onWindowFocusChanged(hasFocus)
+        }
+    }
+
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         super.onCreateOptionsMenu(menu)
 
@@ -421,11 +448,13 @@ class HwpViewerActivity : AppActivity() {
         me.zhanghai.android.files.viewer.FileInfoMenu.addTo(menu, this) {
             if (::path.isInitialized) path else null
         }
+        ViewerPaging.addMenuItem(this, menu)
         return true
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         val isShown = pageCount > 0
+        menu.findItem(R.id.action_full_screen).isVisible = pageCount > 0 && !isEditing
         menu.findItem(R.id.action_edit).isEnabled = isShown && !isEditing
         for (id in intArrayOf(
             R.id.action_search, R.id.action_go_to_page, R.id.action_trim, R.id.action_night
@@ -442,6 +471,14 @@ class HwpViewerActivity : AppActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean =
         when (item.itemId) {
+            R.id.action_full_screen -> {
+                fullScreen.enter()
+                true
+            }
+            R.id.action_volume_paging, R.id.action_one_hand -> {
+                ViewerPaging.toggle(this, item)
+                true
+            }
             R.id.action_edit -> {
                 startEditing()
                 true
@@ -525,7 +562,10 @@ class HwpViewerActivity : AppActivity() {
         binding.saveButton.isEnabled = isModified && !isSaving
         binding.editButton.isEnabled = pageCount > 0 && !isEditing
         editBackCallback.isEnabled = isEditing || isModified
+        showModifiedMark(isModified)
+        binding.saveButton.showModifiedColor(isModified)
         invalidateOptionsMenu()
+        updateBottomBar()
     }
 
     private fun onEditing(isAllowed: Boolean) {
@@ -1127,6 +1167,9 @@ class HwpViewerActivity : AppActivity() {
 
     /** What the page tells the app. These are called on a thread of the web view. */
     private inner class Bridge {
+        @JavascriptInterface
+        fun isOneHand(): Boolean = ViewerPaging.isOneHand(this@HwpViewerActivity)
+
         @JavascriptInterface
         fun onReady() {
             postFromPage {}

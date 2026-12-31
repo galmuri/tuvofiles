@@ -114,6 +114,8 @@ class SheetViewerActivity : AppActivity() {
         binding = SheetViewerActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
+        // The name of the file is not shown, so that someone nearby does not read it.
+        supportActionBar!!.setDisplayShowTitleEnabled(false)
         applyChromeNight()
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         onBackPressedDispatcher.addCallback(this, searchBackCallback)

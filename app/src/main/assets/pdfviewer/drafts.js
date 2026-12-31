@@ -8,7 +8,7 @@ const MIN_GAP_MILLIS = 5000;
 const BYTES_PER_GAP_MILLISECOND = 4000;
 const DRAFT_KEY = 'pdfjs_internal_editor_draft';
 
-export function createDrafts({ getDocument, getManager, inkType, prepare, isSaving, send }) {
+export function createDrafts({ getDocument, getManager, inkType, prepare, isSaving, hasChanges, send }) {
   let isEnabled = true;
   let isDirty = false;
   let isRunning = false;
@@ -99,7 +99,7 @@ export function createDrafts({ getDocument, getManager, inkType, prepare, isSavi
     try {
       const storage = document.annotationStorage;
       const pending = drawing();
-      if (storage.size === 0 && !pending) {
+      if ((storage.size === 0 || !hasChanges()) && !pending) {
         if (writtenHash !== null) {
           writtenHash = null;
           Native.onDraftEmpty();

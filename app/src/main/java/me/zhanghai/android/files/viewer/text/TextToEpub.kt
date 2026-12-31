@@ -128,6 +128,49 @@ object TextToEpub {
         return paragraphs.flatMap { splitLongParagraph(it.toString()) }.joinToString("\n\n")
     }
 
+    /**
+     * For text whose line lengths are too uneven for [analyze]: joins only the lines that stop in
+     * the middle of a sentence, and leaves every other line break, blank lines included, as it is.
+     */
+    fun joinBrokenSentences(text: String, stats: WrapStats): String {
+        val result = StringBuilder(text.length)
+        var previous = ""
+        for ((index, line) in text.split('\n').withIndex()) {
+            val trimmed = line.trim()
+            val joins = index > 0 && trimmed.isNotEmpty() && !isIndented(line) &&
+                !LIST_MARKER.containsMatchIn(trimmed) && stopsMidSentence(previous)
+            if (joins) {
+                // Where the spaces at the ends of lines were kept, a line without one was cut
+                // inside a word.
+                if (result.last() != ' ' && !stats.keepsSpace) {
+                    result.append(' ')
+                }
+                // The space at the end stays, for joining the line after this one.
+                result.append(line.trimStart())
+            } else {
+                if (index > 0) {
+                    result.append('\n')
+                }
+                result.append(line)
+            }
+            previous = line
+        }
+        return result.toString()
+    }
+
+    private fun stopsMidSentence(line: String): Boolean {
+        val trimmed = line.trim()
+        // Short lines are more likely titles than broken sentences.
+        if (columns(trimmed) < MIN_BROKEN_COLUMNS) {
+            return false
+        }
+        return trimmed.last() !in SENTENCE_ENDS
+    }
+
+    private const val MIN_BROKEN_COLUMNS = 20
+    private const val SENTENCE_ENDS = ".?!:…。？！\"'”’」』》"
+    private val LIST_MARKER = Regex("^([-*•·▶■□○●◆※#\\[]|\\d{1,3}[.)] )")
+
     private const val LONG_PARAGRAPH = 600
     private const val PARAGRAPH_TARGET = 300
 

@@ -10,6 +10,12 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_full_screen"
+        android:icon="@drawable/fullscreen_icon_control_normal_24dp"
+        android:title="@string/html_viewer_full_screen"
+        app:showAsAction="always" />
+
+    <item
         android:id="@+id/action_search"
         android:title="@string/pdf_viewer_search"
         app:showAsAction="never" />

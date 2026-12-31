@@ -510,11 +510,14 @@ document.addEventListener('touchend', event => {
       String(window.getSelection?.() ?? '').length > 0) {
     return;
   }
-  const third = innerWidth / 3;
-  const direction = started.x > 2 * third ? 'next' : started.x < third ? 'previous' : null;
-  if (!direction) {
-    return;
+  const edge = innerWidth / 4;
+  const direction = started.x > innerWidth - edge ? 'next' : started.x < edge ? 'previous' : null;
+  if (direction) {
+    turnScreen(window.Native?.isOneHand?.() ? 'next' : direction);
   }
+}, { passive: true });
+
+function turnScreen(direction) {
   const element = scroller();
   const step = Math.max(100, element.clientHeight - 48);
   if (direction === 'next') {
@@ -529,9 +532,14 @@ document.addEventListener('touchend', event => {
   } else if (index > 0) {
     turn('previous', 'h');
   }
-}, { passive: true });
+}
 
 window.epubViewerPage = {
+  turn(direction) {
+    if (book && tocElement.hidden && !isTurning) {
+      turnScreen(direction > 0 ? 'next' : 'previous');
+    }
+  },
   toc() {
     if (!book) {
       return;

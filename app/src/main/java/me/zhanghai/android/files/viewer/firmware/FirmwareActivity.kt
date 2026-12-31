@@ -94,6 +94,8 @@ class FirmwareActivity : AppActivity(), BackgroundImageScreen {
         setContentView(binding.root)
         BackgroundImageHelper.applyToScreen(binding.root)
         setSupportActionBar(binding.toolbar)
+        // The name of the file is not shown, so that someone nearby does not read it.
+        supportActionBar!!.setDisplayShowTitleEnabled(false)
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         binding.binButton.setOnClickListener { saveAsBinary() }
         binding.hexButton.setOnClickListener { save(Save(FirmwareFormat.INTEL_HEX)) }

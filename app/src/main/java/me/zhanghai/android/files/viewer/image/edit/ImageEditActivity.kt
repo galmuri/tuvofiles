@@ -75,6 +75,8 @@ class ImageEditActivity : AppActivity() {
         binding = ImageEditActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
+        // The name of the file is not shown, so that someone nearby does not read it.
+        supportActionBar!!.setDisplayShowTitleEnabled(false)
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         val path = intent.extraPath
         if (path == null) {
@@ -83,7 +85,6 @@ class ImageEditActivity : AppActivity() {
         }
         this.path = path
         title = getString(R.string.image_edit_title)
-        binding.toolbar.subtitle = path.fileName?.toString()
         onBackPressedDispatcher.addCallback(this, discardCallback)
         userDegrees = savedInstanceState?.getInt(STATE_DEGREES)
             ?: intent.getIntExtra(EXTRA_DEGREES, 0)

@@ -63,7 +63,21 @@
     <string name="epub_convert_reflow">강제로 꺾인 줄 이어 붙이기 (문단 정리)</string>
     <string name="file_item_action_more">더보기</string>
     <string name="file_item_reading_progress">%1$d%% 읽음</string>
-    <string name="notepad_reflow">꺾인 줄 이어붙이기</string>
+    <string name="notepad_reflow">꺾인 줄 이어붙여 보기</string>
     <string name="notepad_reflow_none">이어붙일 꺾인 줄이 없는 것 같습니다</string>
-    <string name="notepad_reflow_done">꺾인 줄을 이어붙였습니다. 저장해야 파일에 반영됩니다.</string>
+    <string name="notepad_reflow_code">소스 코드·설정·로그 파일은 줄을 이어붙이지 않습니다</string>
+    <string name="notepad_reflow_read_only">읽기 화면에서는 바꿀 수 없습니다. 화면을 두 번 눌러 편집하세요.</string>
+    <string name="notepad_reflow_status_format">이어붙여 읽기 · %1$s</string>
+    <string name="notepad_reading_status_format">두 번 눌러 편집 · %1$s</string>
+    <string name="notepad_reflow_when_reading">편집을 마치고 읽기 화면으로 돌아오면 적용됩니다</string>
+    <string name="notepad_save_changes">바꾼 내용을 저장할까요?</string>
+    <string name="notepad_save_changes_save">저장</string>
+    <string name="notepad_line_number">줄 번호 표시</string>
+    <string name="notepad_page_format">%1$d / %2$d쪽</string>
+    <string name="notepad_go_to_page">쪽 이동</string>
+    <string name="viewer_modified_mark">*</string>
+    <string name="notepad_full_screen_hint">뒤로 가기를 누르면 전체 화면이 끝납니다</string>
+    <string name="viewer_volume_paging">음량 버튼으로 쪽 넘김</string>
+    <string name="notepad_keep_screen_on">화면 켜 두기</string>
+    <string name="viewer_one_hand">한 손 모드 (양쪽 모두 다음 쪽)</string>
 </resources>

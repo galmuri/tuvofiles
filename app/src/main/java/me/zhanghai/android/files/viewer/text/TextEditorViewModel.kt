@@ -6,9 +6,9 @@
 package me.zhanghai.android.files.viewer.text
 
 import android.content.Context
-import android.os.Parcelable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.rosemoe.sora.text.Content
 import java.nio.charset.Charset
 import java8.nio.file.Path
 import kotlinx.coroutines.CancellationException
@@ -179,20 +179,19 @@ class TextEditorViewModel(file: Path?) : ViewModel() {
         }
     }
 
-    private var editTextSavedState: Parcelable? = null
+    /** The text being edited, kept while the views are recreated. */
+    var editorContent: Content? = null
+    var editorTopOffset = 0
 
-    fun setEditTextSavedState(editTextSavedState: Parcelable?) {
-        this.editTextSavedState = editTextSavedState
-    }
+    /** While the lines are shown joined, the text as it is in the document; otherwise null. */
+    var sourceContent: Content? = null
 
-    fun removeEditTextSavedState(): Parcelable? {
-        val savedState = editTextSavedState
-        editTextSavedState = null
-        return savedState
-    }
+    /** Whether the text is being edited rather than read. */
+    val isEditing = MutableStateFlow(_file.value == null)
+    var isLeavingAfterSave = false
 
     companion object {
-        private const val MAX_FILE_SIZE = 5 * 1024 * 1024.toLong()
+        private const val MAX_FILE_SIZE = 20 * 1024 * 1024.toLong()
     }
 }
 

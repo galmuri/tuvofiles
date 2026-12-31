@@ -23,6 +23,7 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.util.Locale
+import me.zhanghai.android.files.viewer.showModifiedMark
 import me.zhanghai.android.files.viewer.ViewerLoading
 import org.json.JSONObject
 import java8.nio.file.Path
@@ -134,6 +135,8 @@ class JsonViewerActivity : AppActivity() {
         binding = MdViewerActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
+        // The name of the file is not shown, so that someone nearby does not read it.
+        supportActionBar!!.setDisplayShowTitleEnabled(false)
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         onBackPressedDispatcher.addCallback(this, searchBackCallback)
         onBackPressedDispatcher.addCallback(this, dirtyBackCallback)
@@ -503,6 +506,7 @@ class JsonViewerActivity : AppActivity() {
             postFromPage {
                 isDirty = isChanged
                 dirtyBackCallback.isEnabled = isChanged
+                showModifiedMark(isChanged)
             }
         }
 

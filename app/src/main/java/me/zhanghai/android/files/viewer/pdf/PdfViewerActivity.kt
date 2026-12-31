@@ -1,5 +1,9 @@
 package me.zhanghai.android.files.viewer.pdf
 
+import me.zhanghai.android.files.viewer.ViewerFullScreen
+import me.zhanghai.android.files.viewer.ViewerPaging
+import me.zhanghai.android.files.viewer.showModifiedColor
+import me.zhanghai.android.files.viewer.showModifiedMark
 import me.zhanghai.android.files.viewer.ViewerDialogBuilder
 import me.zhanghai.android.files.util.IosMotion
 import me.zhanghai.android.files.viewer.ViewerWood
@@ -102,6 +106,7 @@ class PdfViewerActivity : AppActivity() {
     private var pageCount = 0
 
     private var currentPage = 1
+    private lateinit var fullScreen: ViewerFullScreen
 
     /** How many places left by a jump the page can go back to. */
     private var historyCount = 0
@@ -207,12 +212,17 @@ class PdfViewerActivity : AppActivity() {
         binding = PdfViewerActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
+        // The name of the file is not shown, so that someone nearby does not read it.
+        supportActionBar!!.setDisplayShowTitleEnabled(false)
         applyChromeNight()
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         // The last one added comes first.
         onBackPressedDispatcher.addCallback(this, editBackCallback)
         onBackPressedDispatcher.addCallback(this, searchBackCallback)
         onBackPressedDispatcher.addCallback(this, thumbnailsBackCallback)
+        fullScreen = ViewerFullScreen(
+            this, "pdf_full_screen", listOf(binding.toolbar, binding.pageBar)
+        )
         currentPage = savedInstanceState?.getInt(STATE_PAGE) ?: positionStore.load(positionKey)
         // The zoom and the place on the page, which go with the page that was left.
         viewState = positionStore.loadView(positionKey)
@@ -468,6 +478,11 @@ class PdfViewerActivity : AppActivity() {
         binding.goBackButton.isVisible = isShown && historyCount > 0
         binding.thumbnailsButton.isEnabled = isShown
         binding.bookmarksButton.isEnabled = isShown
+        if (::fullScreen.isInitialized) {
+            fullScreen.update(
+                pageCount > 0 && !binding.editLayout.isVisible, currentPage.toFloat() / pageCount.coerceAtLeast(1)
+            )
+        }
     }
 
     /** What shows before the page is there, which would flash white in the night mode. */
@@ -484,6 +499,18 @@ class PdfViewerActivity : AppActivity() {
 
     // Menu.
 
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+        ViewerPaging.onKeyEvent(this, event, webView != null) { runInPage("turn($it)") } ||
+            super.dispatchKeyEvent(event)
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+
+        if (::fullScreen.isInitialized) {
+            fullScreen.onWindowFocusChanged(hasFocus)
+        }
+    }
+
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         super.onCreateOptionsMenu(menu)
 
@@ -491,11 +518,13 @@ class PdfViewerActivity : AppActivity() {
         me.zhanghai.android.files.viewer.FileInfoMenu.addTo(menu, this) {
             if (::path.isInitialized) path else null
         }
+        ViewerPaging.addMenuItem(this, menu)
         return true
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         val isShown = pageCount > 0
+        menu.findItem(R.id.action_full_screen).isVisible = pageCount > 0 && !binding.editLayout.isVisible
         for (id in intArrayOf(
             R.id.action_search, R.id.action_outline, R.id.action_go_to_page, R.id.action_night,
             R.id.action_fit_width, R.id.action_fit_page, R.id.action_rotate,
@@ -522,6 +551,14 @@ class PdfViewerActivity : AppActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean =
         when (item.itemId) {
+            R.id.action_full_screen -> {
+                fullScreen.enter()
+                true
+            }
+            R.id.action_volume_paging, R.id.action_one_hand -> {
+                ViewerPaging.toggle(this, item)
+                true
+            }
             R.id.action_search -> {
                 openSearch()
                 true
@@ -1093,6 +1130,8 @@ class PdfViewerActivity : AppActivity() {
 
     private fun updateEditBackCallback() {
         editBackCallback.isEnabled = binding.editLayout.isVisible || isModified
+        showModifiedMark(isModified)
+        binding.saveButton.showModifiedColor(isModified)
     }
 
     private fun showTool(tool: PdfEditTool) {
@@ -1490,6 +1529,9 @@ class PdfViewerActivity : AppActivity() {
 
     /** What the page tells the app. These are called on a thread of the web view. */
     private inner class Bridge {
+        @JavascriptInterface
+        fun isOneHand(): Boolean = ViewerPaging.isOneHand(this@PdfViewerActivity)
+
         @JavascriptInterface
         fun onReady() {
             postFromPage {}

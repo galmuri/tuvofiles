@@ -63,7 +63,21 @@
     <string name="epub_convert_reflow">Join forced line breaks into paragraphs</string>
     <string name="file_item_action_more">More</string>
     <string name="file_item_reading_progress">%1$d%% read</string>
-    <string name="notepad_reflow">Join broken lines</string>
+    <string name="notepad_reflow">Show broken lines joined</string>
     <string name="notepad_reflow_none">No forced line breaks were found</string>
-    <string name="notepad_reflow_done">Broken lines joined. The file changes only when saved.</string>
+    <string name="notepad_reflow_code">Lines are not joined in source code, settings or log files</string>
+    <string name="notepad_reflow_read_only">Tap the text twice to edit before replacing.</string>
+    <string name="notepad_reflow_status_format">Joined view · %1$s</string>
+    <string name="notepad_reading_status_format">Tap twice to edit · %1$s</string>
+    <string name="notepad_reflow_when_reading">Applied when you return to reading</string>
+    <string name="notepad_save_changes">Save the changes?</string>
+    <string name="notepad_save_changes_save">Save</string>
+    <string name="notepad_line_number">Line numbers</string>
+    <string name="notepad_page_format">Page %1$d / %2$d</string>
+    <string name="notepad_go_to_page">Go to page</string>
+    <string name="viewer_modified_mark">*</string>
+    <string name="notepad_full_screen_hint">Press back to leave full screen</string>
+    <string name="viewer_volume_paging">Turn pages with volume buttons</string>
+    <string name="notepad_keep_screen_on">Keep screen on</string>
+    <string name="viewer_one_hand">One hand mode (both sides go on)</string>
 </resources>

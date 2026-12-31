@@ -1,12 +1,8 @@
 package me.zhanghai.android.files.viewer.text
 
-import android.text.Spanned
-import android.text.style.BackgroundColorSpan
 import android.view.inputmethod.EditorInfo
-import android.widget.EditText
 import androidx.core.view.isVisible
-import androidx.core.widget.NestedScrollView
-import androidx.core.widget.doAfterTextChanged
+import io.github.rosemoe.sora.widget.CodeEditor
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.databinding.TextFindBarBinding
 import me.zhanghai.android.files.util.showToast
@@ -14,11 +10,25 @@ import me.zhanghai.android.files.util.showToast
 /** Find and replace in the text editor. */
 class TextFindBar(
     private val binding: TextFindBarBinding,
-    private val textEdit: EditText,
-    private val scrollView: NestedScrollView,
+    private val textEdit: CodeEditor,
+    private val isReadOnly: () -> Boolean,
     private val onVisibilityChanged: (Boolean) -> Unit
 ) {
-    private val highlight = BackgroundColorSpan(0x99D99A2B.toInt())
+    // The text as one string, rebuilt only after the document changes.
+    private var cachedContent: Any? = null
+    private var cachedVersion = 0L
+    private var cachedText = ""
+
+    private val fullText: String
+        get() {
+            val content = textEdit.text
+            if (content !== cachedContent || content.documentVersion != cachedVersion) {
+                cachedContent = content
+                cachedVersion = content.documentVersion
+                cachedText = content.toString()
+            }
+            return cachedText
+        }
 
     private val query: String
         get() = binding.findEdit.text.toString()
@@ -41,7 +51,6 @@ class TextFindBar(
                 false
             }
         }
-        binding.findEdit.doAfterTextChanged { clearHighlight() }
         binding.previousButton.setOnClickListener { findPrevious() }
         binding.nextButton.setOnClickListener { findNext() }
         binding.closeButton.setOnClickListener { hide() }
@@ -51,11 +60,12 @@ class TextFindBar(
 
     fun show() {
         binding.root.isVisible = true
-        val start = textEdit.selectionStart.coerceAtLeast(0)
-        val end = textEdit.selectionEnd.coerceAtLeast(0)
-        val selected = textEdit.text.substring(minOf(start, end), maxOf(start, end))
-        if (selected.isNotEmpty() && '\n' !in selected) {
-            binding.findEdit.setText(selected)
+        val cursor = textEdit.cursor
+        if (cursor.isSelected && cursor.right - cursor.left <= MAX_QUERY_LENGTH) {
+            val selected = textEdit.text.substring(cursor.left, cursor.right)
+            if ('\n' !in selected) {
+                binding.findEdit.setText(selected)
+            }
         }
         binding.findEdit.requestFocus()
         binding.findEdit.selectAll()
@@ -63,14 +73,11 @@ class TextFindBar(
     }
 
     fun hide() {
-        clearHighlight()
         binding.root.isVisible = false
+        cachedContent = null
+        cachedText = ""
         textEdit.requestFocus()
         onVisibilityChanged(false)
-    }
-
-    fun clearHighlight() {
-        textEdit.text.removeSpan(highlight)
     }
 
     private fun findNext() {
@@ -78,9 +85,8 @@ class TextFindBar(
         if (query.isEmpty()) {
             return
         }
-        val text = textEdit.text.toString()
-        val from = maxOf(textEdit.selectionStart, textEdit.selectionEnd, 0)
-        var index = text.indexOf(query, from, ignoreCase)
+        val text = fullText
+        var index = text.indexOf(query, textEdit.cursor.right, ignoreCase)
         if (index < 0) {
             index = text.indexOf(query, 0, ignoreCase)
         }
@@ -92,8 +98,8 @@ class TextFindBar(
         if (query.isEmpty()) {
             return
         }
-        val text = textEdit.text.toString()
-        val before = minOf(textEdit.selectionStart, textEdit.selectionEnd) - 1
+        val text = fullText
+        val before = textEdit.cursor.left - 1
         var index = if (before >= 0) text.lastIndexOf(query, before, ignoreCase) else -1
         if (index < 0) {
             index = text.lastIndexOf(query, text.length, ignoreCase)
@@ -102,49 +108,53 @@ class TextFindBar(
     }
 
     private fun select(index: Int, length: Int) {
-        clearHighlight()
         if (index < 0) {
             textEdit.context.showToast(R.string.notepad_not_found)
             return
         }
-        textEdit.setSelection(index, index + length)
-        textEdit.text.setSpan(highlight, index, index + length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        scrollToOffset(index)
+        val indexer = textEdit.text.indexer
+        val start = indexer.getCharPosition(index)
+        val end = indexer.getCharPosition(index + length)
+        // This also scrolls the match into view.
+        textEdit.setSelectionRegion(start.line, start.column, end.line, end.column)
     }
 
-    fun scrollToOffset(offset: Int) {
-        textEdit.post {
-            val layout = textEdit.layout ?: return@post
-            val top = layout.getLineTop(layout.getLineForOffset(offset)) + textEdit.paddingTop
-            scrollView.smoothScrollTo(0, (top - scrollView.height / 3).coerceAtLeast(0))
-            textEdit.bringPointIntoView(offset)
-        }
+    private fun setCursor(offset: Int) {
+        val position = textEdit.text.indexer.getCharPosition(offset)
+        textEdit.setSelection(position.line, position.column)
     }
 
     private fun replace() {
+        if (isReadOnly()) {
+            textEdit.context.showToast(R.string.notepad_reflow_read_only)
+            return
+        }
         val query = query
         if (query.isEmpty()) {
             return
         }
-        val start = minOf(textEdit.selectionStart, textEdit.selectionEnd)
-        val end = maxOf(textEdit.selectionStart, textEdit.selectionEnd)
-        val isMatch = start >= 0 && end - start == query.length &&
-            textEdit.text.toString().regionMatches(start, query, 0, query.length, ignoreCase)
+        val start = textEdit.cursor.left
+        val end = textEdit.cursor.right
+        val isMatch = end - start == query.length &&
+            fullText.regionMatches(start, query, 0, query.length, ignoreCase)
         if (isMatch) {
             val replacement = replacement
-            clearHighlight()
             textEdit.text.replace(start, end, replacement)
-            textEdit.setSelection(start + replacement.length)
+            setCursor(start + replacement.length)
         }
         findNext()
     }
 
     private fun replaceAll() {
+        if (isReadOnly()) {
+            textEdit.context.showToast(R.string.notepad_reflow_read_only)
+            return
+        }
         val query = query
         if (query.isEmpty()) {
             return
         }
-        val text = textEdit.text.toString()
+        val text = fullText
         var count = 0
         var index = text.indexOf(query, 0, ignoreCase)
         while (index >= 0) {
@@ -155,13 +165,19 @@ class TextFindBar(
             textEdit.context.showToast(R.string.notepad_not_found)
             return
         }
-        clearHighlight()
-        val cursor = textEdit.selectionStart.coerceAtLeast(0)
-        // A single edit, so that one undo brings everything back.
-        textEdit.text.replace(0, textEdit.text.length, text.replace(query, replacement, ignoreCase))
-        textEdit.setSelection(cursor.coerceAtMost(textEdit.text.length))
+        val cursor = textEdit.cursor.left
+        val content = textEdit.text
+        // A batch, so that one undo brings everything back.
+        content.beginBatchEdit()
+        content.replace(0, content.length, text.replace(query, replacement, ignoreCase))
+        content.endBatchEdit()
+        setCursor(cursor.coerceAtMost(content.length))
         textEdit.context.showToast(
             textEdit.context.getString(R.string.notepad_replaced_format, count)
         )
+    }
+
+    companion object {
+        private const val MAX_QUERY_LENGTH = 1000
     }
 }
